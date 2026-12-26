@@ -6,7 +6,11 @@
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=26&duration=4500&pause=1000&color=00F2FF&center=true&vCenter=true&width=900&height=80&lines=GREETINGS,+VISITOR.+INITIATING+SOVEREIGN+OS+v3.0...;FULL-STACK+ARCHITECT+%26+AI+ORCHESTRATOR;EXPLORE+STRIDE%2C+COCO+AI+%26+LIVE+TELEMETRY;WANT+TO+HIRE+ME%3F+RUN+%27npx+hey-astreon%27" alt="Sovereign Onboarding" />
+<img src="./assets/pixel-studio.svg" alt="Astreon Sovereign Pixel Studio" width="100%" />
+
+<br/><br/>
+
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=24&duration=4500&pause=1000&color=00F2FF&center=true&vCenter=true&width=900&height=56&lines=GREETINGS,+VISITOR.+INITIATING+SOVEREIGN+OS+v3.0...;FULL-STACK+ARCHITECT+%26+AI+ORCHESTRATOR;EXPLORE+STRIDE%2C+COCO+AI+%26+LIVE+TELEMETRY;WANT+TO+HIRE+ME%3F+RUN+%27npx+hey-astreon%27" alt="Sovereign Onboarding" />
 
 <br/>
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3000&pause=500&color=8B5CF6&center=true&vCenter=true&width=760&height=36&lines=%3E_ROUSHAN+KUMAR+//+SYSTEMS+ARCHITECT;%3E_AI+ORCHESTRATOR+//+FULL-STACK+BUILDER;%3E_BUILDING+BEYOND+POSSIBILITY" alt="Sub-Header" />
@@ -218,7 +222,7 @@ flowchart LR
 <div align="left">
 
 <!-- START_AUDIT_LOG -->
-**`>_ SYSTEM_LAST_AUDITED: 2026-12-26 11:00:18 UTC`**
+**`>_ SYSTEM_LAST_AUDITED: 2026-12-26 11:56:30 UTC`**
 
 ### 📡 Intelligence Feed — Recent Extractions:
 

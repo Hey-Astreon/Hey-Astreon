@@ -2,7 +2,7 @@ name: Sovereign Autonomous Agent
 
 on:
   schedule:
-    - cron: '15 1 * * *' # Runs daily at 01:15 UTC (06:45 IST)
+    - cron: '15 */6 * * *' # Refreshes Pixel Studio & telemetry every 6 hours
   workflow_dispatch: # Allows manual trigger from the Actions tab
 
 jobs:
@@ -29,15 +29,18 @@ jobs:
           git config --local user.name "Hey-Astreon"
           git config --local user.email "playboxstation460@gmail.com"
 
-          git add README.md assets/sovereign-stats.svg assets/sovereign-langs.svg
-          git diff --staged --quiet || git commit -m "chore(agent): autonomous telemetry SVG and log update [skip ci]"
+          git add README.md assets/sovereign-stats.svg assets/sovereign-langs.svg assets/pixel-studio.svg
+          git diff --staged --quiet || git commit -m "chore(agent): refresh Pixel Studio and telemetry SVGs [skip ci]"
 
-          # Random 1-5 daily heartbeat commits authored by Hey-Astreon
-          COUNT=$((RANDOM % 5 + 1))
-          for i in $(seq 1 $COUNT); do
-            echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) pulse-$i-$RANDOM" > assets/.heartbeat
-            git add assets/.heartbeat
-            git commit -m "chore(telemetry): daily pulse $i/$COUNT [skip ci]"
-          done
+          # Random 1-5 daily heartbeat commits once per day (00:00-05:59 UTC or manual run)
+          HOUR=$(date -u +%H)
+          if [ "$HOUR" -lt 6 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            COUNT=$((RANDOM % 5 + 1))
+            for i in $(seq 1 $COUNT); do
+              echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) pulse-$i-$RANDOM" > assets/.heartbeat
+              git add assets/.heartbeat
+              git commit -m "chore(telemetry): daily pulse $i/$COUNT [skip ci]"
+            done
+          fi
 
           git push
