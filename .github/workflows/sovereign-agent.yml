@@ -2,7 +2,7 @@ name: Sovereign Autonomous Agent
 
 on:
   schedule:
-    - cron: '0 0 * * *' # Runs at 00:00 UTC every day
+    - cron: '15 1 * * *' # Runs daily at 01:15 UTC (06:45 IST)
   workflow_dispatch: # Allows manual trigger from the Actions tab
 
 jobs:
@@ -24,9 +24,20 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Commit and Push System Logs
+      - name: Commit Telemetry & Daily Heartbeat
         run: |
-          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
+          git config --local user.name "Hey-Astreon"
+          git config --local user.email "playboxstation460@gmail.com"
+
           git add README.md assets/sovereign-stats.svg assets/sovereign-langs.svg
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(agent): autonomous telemetry SVG and log update" && git push)
+          git diff --staged --quiet || git commit -m "chore(agent): autonomous telemetry SVG and log update [skip ci]"
+
+          # Random 1-5 daily heartbeat commits authored by Hey-Astreon
+          COUNT=$((RANDOM % 5 + 1))
+          for i in $(seq 1 $COUNT); do
+            echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) pulse-$i-$RANDOM" > assets/.heartbeat
+            git add assets/.heartbeat
+            git commit -m "chore(telemetry): daily pulse $i/$COUNT [skip ci]"
+          done
+
+          git push
