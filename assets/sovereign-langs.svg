@@ -10,15 +10,15 @@
   <line x1="20" y1="38" x2="395" y2="38" stroke="#21262D" stroke-width="1"/>
   <rect x="20" y="52" width="263" height="10" rx="2" fill="#00F2FF"/><rect x="283" y="52" width="59" height="10" rx="2" fill="#8B5CF6"/><rect x="342" y="52" width="23" height="10" rx="2" fill="#4ADE80"/><rect x="365" y="52" width="18" height="10" rx="2" fill="#F59E0B"/><rect x="383" y="52" width="12" height="10" rx="2" fill="#F43F5E"/>
   <g font-family="Segoe UI, Ubuntu, sans-serif">
-    <circle cx="25" cy="80" r="4.5" fill="#00F2FF"/><text x="35" y="84" fill="#E6EDF3" font-size="11">TypeScript <tspan fill="#8B949E">(70.1%)</tspan></text><circle cx="217" cy="80" r="4.5" fill="#8B5CF6"/><text x="227" y="84" fill="#E6EDF3" font-size="11">C# <tspan fill="#8B949E">(15.7%)</tspan></text><circle cx="25" cy="102" r="4.5" fill="#4ADE80"/><text x="35" y="106" fill="#E6EDF3" font-size="11">Python <tspan fill="#8B949E">(6.2%)</tspan></text><circle cx="217" cy="102" r="4.5" fill="#F59E0B"/><text x="227" y="106" fill="#E6EDF3" font-size="11">JavaScript <tspan fill="#8B949E">(4.8%)</tspan></text><circle cx="25" cy="124" r="4.5" fill="#F43F5E"/><text x="35" y="128" fill="#E6EDF3" font-size="11">HTML <tspan fill="#8B949E">(3.2%)</tspan></text>
+    <circle cx="25" cy="80" r="4.5" fill="#00F2FF"/><text x="35" y="84" fill="#E6EDF3" font-size="11">TypeScript <tspan fill="#8B949E">(70.1%)</tspan></text><circle cx="217" cy="80" r="4.5" fill="#8B5CF6"/><text x="227" y="84" fill="#E6EDF3" font-size="11">C# <tspan fill="#8B949E">(15.7%)</tspan></text><circle cx="25" cy="102" r="4.5" fill="#4ADE80"/><text x="35" y="106" fill="#E6EDF3" font-size="11">Python <tspan fill="#8B949E">(6.3%)</tspan></text><circle cx="217" cy="102" r="4.5" fill="#F59E0B"/><text x="227" y="106" fill="#E6EDF3" font-size="11">JavaScript <tspan fill="#8B949E">(4.8%)</tspan></text><circle cx="25" cy="124" r="4.5" fill="#F43F5E"/><text x="35" y="128" fill="#E6EDF3" font-size="11">HTML <tspan fill="#8B949E">(3.2%)</tspan></text>
   </g>
   <line x1="20" y1="142" x2="395" y2="142" stroke="#21262D" stroke-width="1"/>
   <g font-family="Consolas, monospace" font-size="9.5" font-weight="700">
     <rect x="20" y="151" width="115" height="22" rx="5" fill="#161B22" stroke="#00F2FF" stroke-opacity="0.5"/>
-    <text x="77" y="165" text-anchor="middle" fill="#00F2FF">ARCHITECT_V3</text>
+    <text x="77" y="165" text-anchor="middle" fill="#00F2FF">FULL-STACK</text>
     <rect x="145" y="151" width="120" height="22" rx="5" fill="#161B22" stroke="#8B5CF6" stroke-opacity="0.5"/>
-    <text x="205" y="165" text-anchor="middle" fill="#8B5CF6">AI_ORCHESTRATOR</text>
+    <text x="205" y="165" text-anchor="middle" fill="#8B5CF6">AI_BUILDER</text>
     <rect x="275" y="151" width="120" height="22" rx="5" fill="#161B22" stroke="#4ADE80" stroke-opacity="0.5"/>
-    <text x="335" y="165" text-anchor="middle" fill="#4ADE80">SYSTEMS_ACTIVE</text>
+    <text x="335" y="165" text-anchor="middle" fill="#4ADE80">OPEN_SOURCE</text>
   </g>
 </svg>

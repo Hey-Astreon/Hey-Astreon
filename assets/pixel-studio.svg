@@ -75,7 +75,7 @@
     <!-- Sill -->
     <rect x="46" y="190" width="138" height="8" fill="#64748B"/>
     <rect x="46" y="198" width="138" height="4" fill="#334155"/>
-    <text x="115" y="213" text-anchor="middle" fill="#64748B" font-family="Consolas, monospace" font-size="9">EVENING // 17:26 IST</text>
+    <text x="115" y="213" text-anchor="middle" fill="#64748B" font-family="Consolas, monospace" font-size="9">EVENING // 17:50 IST</text>
   </g>
 
   <!-- Neon ASTREON Nameplate -->
@@ -93,8 +93,8 @@
     <rect x="654" y="92" width="2" height="3" fill="#00F2FF"/>
     <rect x="638" y="77" width="3" height="2" fill="#00F2FF"/>
     <rect x="669" y="77" width="3" height="2" fill="#00F2FF"/>
-    <line x1="655" y1="78" x2="657.9" y2="87.6" stroke="#E6EDF3" stroke-width="2.5" stroke-linecap="round"/>
-    <line x1="655" y1="78" x2="661.1" y2="91.7" stroke="#00F2FF" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="655" y1="78" x2="655.9" y2="88.0" stroke="#E6EDF3" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="655" y1="78" x2="642.0" y2="70.5" stroke="#00F2FF" stroke-width="1.8" stroke-linecap="round"/>
     <circle cx="655" cy="78" r="2.2" fill="#8B5CF6"/>
   </g>
 
@@ -146,7 +146,7 @@
     <rect x="412" y="216" width="16" height="16" fill="#334155"/>
     <rect x="394" y="228" width="52" height="5" fill="#475569"/>
     <!-- Terminal Screen -->
-    <text x="316" y="123" fill="#00F2FF" font-family="Consolas, monospace" font-size="9.5" font-weight="700">ASTREON_OS v3.0 // LIVE</text>
+    <text x="316" y="123" fill="#00F2FF" font-family="Consolas, monospace" font-size="9.5" font-weight="700">astreon@github:~$</text>
     <text x="316" y="135" fill="#8B5CF6" font-family="Consolas, monospace" font-size="9.5">$ git log --oneline -n 4</text>
     <g font-family="Consolas, monospace">
       <text x="316" y="148" fill="#4ADE80" font-size="8.3">6fd5961 Hey-Astreon: Sovereign OS v3.0 </text><text x="316" y="162" fill="#4ADE80" font-size="8.3">c864cd2 Hey-Astreon: Daily pulse automa</text><text x="316" y="176" fill="#4ADE80" font-size="8.3">4478bda COCO-AI: Token broker &amp; web</text><text x="316" y="190" fill="#4ADE80" font-size="8.3">a19c302 Career_Engin: Stride ATS &amp; Study</text>

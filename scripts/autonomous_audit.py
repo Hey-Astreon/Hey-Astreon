@@ -12,25 +12,10 @@ REPOS_URL = f"https://api.github.com/users/{USERNAME}/repos?per_page=100&type=ow
 GRAPHQL_URL = "https://api.github.com/graphql"
 
 
-def sovereign_translate(message):
-    """Translates common dev messages into elite architect terminology."""
-    msg = (message or "").lower()
-    translations = {
-        r"fix.*bug": "Patching critical logic vulnerability",
-        r"update.*readme": "Refining intelligence documentation",
-        r"initial.*commit": "Initializing system core architecture",
-        r"clean.*up": "Optimizing system entropy",
-        r"refactor": "Restructuring neural logic layers",
-        r"style": "Enhancing visual interface protocols",
-        r"merge": "Integrating distributed intelligence branches",
-        r"add": "Deploying new cognitive modules",
-        r"fix": "Correcting system anomalies",
-        r"feat": "Integrating advanced sovereign capability",
-    }
-    for pattern, elite_version in translations.items():
-        if re.search(pattern, msg):
-            return elite_version
-    return message[0].upper() + message[1:] if message else "System maintenance and protocol updates."
+def clean_commit_msg(message):
+    """Formats commit messages cleanly without buzzwords."""
+    msg = (message or "").strip().splitlines()[0]
+    return msg[0].upper() + msg[1:] if msg else "Repository update."
 
 
 def gh_get(url, headers):
@@ -73,7 +58,7 @@ def render_stats_svg(stats, timestamp_short):
     </linearGradient>
   </defs>
   <rect x="0.75" y="0.75" width="413.5" height="183.5" rx="10" fill="#0D1117" stroke="url(#neonGrad)" stroke-width="1.2"/>
-  <text x="20" y="28" fill="#00F2FF" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">SOVEREIGN TELEMETRY // {USERNAME.upper()}</text>
+  <text x="20" y="28" fill="#00F2FF" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">GITHUB STATS // {USERNAME.upper()}</text>
   <text x="395" y="28" text-anchor="end" fill="#6E7681" font-family="Consolas, monospace" font-size="10">{xml_escape(timestamp_short)}</text>
   <line x1="20" y1="38" x2="395" y2="38" stroke="#21262D" stroke-width="1"/>
 
@@ -151,11 +136,11 @@ def render_langs_svg(langs):
   <line x1="20" y1="142" x2="395" y2="142" stroke="#21262D" stroke-width="1"/>
   <g font-family="Consolas, monospace" font-size="9.5" font-weight="700">
     <rect x="20" y="151" width="115" height="22" rx="5" fill="#161B22" stroke="#00F2FF" stroke-opacity="0.5"/>
-    <text x="77" y="165" text-anchor="middle" fill="#00F2FF">ARCHITECT_V3</text>
+    <text x="77" y="165" text-anchor="middle" fill="#00F2FF">FULL-STACK</text>
     <rect x="145" y="151" width="120" height="22" rx="5" fill="#161B22" stroke="#8B5CF6" stroke-opacity="0.5"/>
-    <text x="205" y="165" text-anchor="middle" fill="#8B5CF6">AI_ORCHESTRATOR</text>
+    <text x="205" y="165" text-anchor="middle" fill="#8B5CF6">AI_BUILDER</text>
     <rect x="275" y="151" width="120" height="22" rx="5" fill="#161B22" stroke="#4ADE80" stroke-opacity="0.5"/>
-    <text x="335" y="165" text-anchor="middle" fill="#4ADE80">SYSTEMS_ACTIVE</text>
+    <text x="335" y="165" text-anchor="middle" fill="#4ADE80">OPEN_SOURCE</text>
   </g>
 </svg>
 '''
@@ -379,7 +364,7 @@ def render_pixel_studio_svg(recent_commits, langs, ist_now):
     <rect x="412" y="216" width="16" height="16" fill="#334155"/>
     <rect x="394" y="228" width="52" height="5" fill="#475569"/>
     <!-- Terminal Screen -->
-    <text x="316" y="123" fill="#00F2FF" font-family="Consolas, monospace" font-size="9.5" font-weight="700">ASTREON_OS v3.0 // LIVE</text>
+    <text x="316" y="123" fill="#00F2FF" font-family="Consolas, monospace" font-size="9.5" font-weight="700">astreon@github:~$</text>
     <text x="316" y="135" fill="#8B5CF6" font-family="Consolas, monospace" font-size="9.5">$ git log --oneline -n 4</text>
     <g font-family="Consolas, monospace">
       {"".join(commit_rows)}
@@ -481,7 +466,7 @@ def main():
                         push_events.append({
                             "repo": repo_name,
                             "url": f"https://github.com/{event['repo']['name']}",
-                            "summary": sovereign_translate(msg),
+                            "summary": clean_commit_msg(msg),
                         })
                         seen_repos.add(repo_name)
             if len(push_events) >= 3 and len(recent_commits) >= 4:
@@ -557,13 +542,13 @@ def main():
         print("README.md not found!")
         return
 
-    log_content = f"**`>_ SYSTEM_LAST_AUDITED: {timestamp}`**\n\n"
-    log_content += "### 📡 Intelligence Feed — Recent Extractions:\n\n"
+    log_content = f"**`Last Updated: {timestamp}`**\n\n"
+    log_content += "### Recent Commits\n\n"
     if not push_events:
-        log_content += "*- System idle. Monitoring background network traffic...*\n"
+        log_content += "*- No recent public pushes yet.*\n"
     else:
         for ev in push_events:
-            log_content += f"- ⚡ `[OP_EXTRACT]` **[{ev['repo']}]({ev['url']})**: *{ev['summary']}*\n"
+            log_content += f"- **[{ev['repo']}]({ev['url']})**: *{ev['summary']}*\n"
 
     with open(readme_path, "r", encoding="utf-8") as f:
         readme = f.read()

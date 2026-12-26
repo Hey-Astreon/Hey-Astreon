@@ -1,30 +1,29 @@
 <!-- ═══════════════════════════════════════════════════════════════════════════
      ASTREON — GITHUB PROFILE README
-     Design: Sovereign OS v3.0
-     Palette: #00F2FF (Neon Cyan) | #8B5CF6 (Electric Violet) | #0D1117 (Dark)
+     Palette: #00F2FF (Cyan) | #8B5CF6 (Violet) | #0D1117 (Dark)
      ═══════════════════════════════════════════════════════════════════════════ -->
 
 <div align="center">
 
-<img src="./assets/pixel-studio.svg" alt="Astreon Sovereign Pixel Studio" width="100%" />
+<img src="./assets/pixel-studio.svg" alt="Astreon Pixel Studio" width="100%" />
 
 <br/><br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=24&duration=4500&pause=1000&color=00F2FF&center=true&vCenter=true&width=900&height=56&lines=GREETINGS,+VISITOR.+INITIATING+SOVEREIGN+OS+v3.0...;FULL-STACK+ARCHITECT+%26+AI+ORCHESTRATOR;EXPLORE+STRIDE%2C+COCO+AI+%26+LIVE+TELEMETRY;WANT+TO+HIRE+ME%3F+RUN+%27npx+hey-astreon%27" alt="Sovereign Onboarding" />
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=700&size=24&duration=4500&pause=1000&color=00F2FF&center=true&vCenter=true&width=900&height=56&lines=Hey,+I'm+Roushan+Kumar+(Astreon);Full-Stack+%26+AI+Developer+//+BCA+Student;Building+Stride%2C+Coco+AI+%26+Developer+Tools;Run+%27npx+hey-astreon%27+in+your+terminal" alt="Intro" />
 
 <br/>
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3000&pause=500&color=8B5CF6&center=true&vCenter=true&width=760&height=36&lines=%3E_ROUSHAN+KUMAR+//+SYSTEMS+ARCHITECT;%3E_AI+ORCHESTRATOR+//+FULL-STACK+BUILDER;%3E_BUILDING+BEYOND+POSSIBILITY" alt="Sub-Header" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3000&pause=500&color=8B5CF6&center=true&vCenter=true&width=760&height=36&lines=TypeScript+%C2%B7+Next.js+%C2%B7+Python+%C2%B7+Electron;Open+to+Remote+Internships" alt="Sub-Header" />
 
 <br/><br/>
 
-> **WANT TO HIRE ME? RUN THIS IN YOUR TERMINAL:**
+> **Quick Terminal Resume:**
 > ```bash
 > npx hey-astreon
 > ```
 
 <br/>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=%3E_Secure+Comm_Links&fontSize=15&fontColor=00F2FF&fontAlignY=50" alt="Terminal Header" />
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=Connect+With+Me&fontSize=15&fontColor=00F2FF&fontAlignY=50" alt="Connect With Me" />
 
 <br/><br/>
 
@@ -40,29 +39,29 @@
 <br/>
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     SECTION 2 — CLASSIFIED DOSSIER
+     SECTION 2 — ABOUT ME
      ═══════════════════════════════════════════════════════════════════════════ -->
 
 <details open>
-<summary><b><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/People/Ninja.png" width="22" align="absmiddle" alt="Ninja"/> &nbsp; Classified Dossier — <code>terminal/user/astreon.ts</code></b></summary>
+<summary><b><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/People/Ninja.png" width="22" align="absmiddle" alt="Developer"/> &nbsp; About Me — <code>developer.ts</code></b></summary>
 <br/>
 
 ```typescript
-// 🔴 🟡 🟢  terminal/user/astreon.ts
+// 🔴 🟡 🟢  developer.ts
 
-class Astreon implements Builder {
+class Astreon implements Developer {
     readonly name        = "Roushan Kumar";
-    readonly alias       = "Astreon";
+    readonly handle      = "Hey-Astreon";
     readonly location    = "India 🇮🇳";
     readonly education   = "BCA CSIT @ Amity University";
 
     readonly currentFocus = [
-        "AI-Powered Systems (Coco AI)",
-        "Full-Stack Career OS (Stride)",
-        "Low-Level Security & Automation",
+        "Stride — Career OS & ATS Resume Platform",
+        "Coco AI — Desktop Interview & Assessment Copilot",
+        "Full-Stack Web Apps & Developer Automation",
     ];
 
-    readonly expertise = {
+    readonly techStack = {
         languages:  ["TypeScript", "JavaScript", "Python", "C#", "C++", "C"],
         frontend:   ["Next.js 16", "React 19", "Electron", "Tailwind CSS"],
         backend:    ["Node.js", ".NET", "FastAPI", "Prisma / Turso"],
@@ -70,8 +69,8 @@ class Astreon implements Builder {
         cloud:      ["AWS", "OCI", "Docker", "Supabase", "Vercel"],
     };
 
-    readonly philosophy = "Build what others say is impossible.";
-    readonly status     = "Turning caffeine into sovereign systems";
+    readonly goal   = "Build practical software that solves real problems.";
+    readonly status = "Open to Remote Internships";
 }
 ```
 
@@ -80,18 +79,18 @@ class Astreon implements Builder {
 <br/>
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     SECTION 3 — SELF-HOSTED TELEMETRY & STREAK
+     SECTION 3 — GITHUB STATS & STREAK
      ═══════════════════════════════════════════════════════════════════════════ -->
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=35&width=900&text=SYSTEM+STATUS%3A+SOVEREIGN_OS_v3.0+%2F%2F+INTEGRITY+100%25&fontSize=14&fontColor=00F2FF&fontAlignY=50" width="100%" alt="System Status" />
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=35&width=900&text=GitHub+Activity+%26+Stats&fontSize=14&fontColor=00F2FF&fontAlignY=50" width="100%" alt="GitHub Activity & Stats" />
 
 <br/><br/>
 
-<img src="./assets/sovereign-stats.svg" alt="Sovereign Telemetry Stats" width="49%" />
+<img src="./assets/sovereign-stats.svg" alt="GitHub Stats" width="49%" />
 &nbsp;
-<img src="./assets/sovereign-langs.svg" alt="Core Languages & Milestones" width="49%" />
+<img src="./assets/sovereign-langs.svg" alt="Top Languages & Milestones" width="49%" />
 
 <br/><br/>
 
@@ -99,22 +98,22 @@ class Astreon implements Builder {
 
 <br/><br/>
 
-<!-- TERMINAL BLOCK 1 -->
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=%3E_System+Core+Logic&fontSize=15&fontColor=00F2FF&fontAlignY=50" alt="Terminal Header" />
+<!-- STACK BLOCK 1 -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=Languages&fontSize=15&fontColor=00F2FF&fontAlignY=50" alt="Languages" />
 <br/>
 <img src="https://skillicons.dev/icons?i=c,cpp,cs,python,js,ts&theme=dark" height="42" alt="Core Languages" />
 
 <br/><br/>
 
-<!-- TERMINAL BLOCK 2 -->
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=%3E_Application+Frameworks&fontSize=15&fontColor=8B5CF6&fontAlignY=50" alt="Terminal Header" />
+<!-- STACK BLOCK 2 -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=Frameworks+%26+Runtime&fontSize=15&fontColor=8B5CF6&fontAlignY=50" alt="Frameworks & Runtime" />
 <br/>
 <img src="https://skillicons.dev/icons?i=nextjs,react,electron,nodejs,dotnet,fastapi&theme=dark" height="42" alt="Frameworks" />
 
 <br/><br/>
 
-<!-- TERMINAL BLOCK 3 (Balanced 4x2 Grid) -->
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=%3E_Neural+And+Intelligence+Layers&fontSize=15&fontColor=00F2FF&fontAlignY=50" alt="Terminal Header" />
+<!-- STACK BLOCK 3 (Balanced 4x2 Grid) -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=AI+%26+ML+Stack&fontSize=15&fontColor=00F2FF&fontAlignY=50" alt="AI & ML Stack" />
 <br/>
 <img src="https://img.shields.io/badge/LANGCHAIN-1A3B31?style=for-the-badge&logo=langchain&logoColor=white" height="28" alt="LangChain" />&nbsp;
 <img src="https://img.shields.io/badge/OPENAI-412991?style=for-the-badge&logo=openai&logoColor=white" height="28" alt="OpenAI" />&nbsp;
@@ -128,8 +127,8 @@ class Astreon implements Builder {
 
 <br/><br/>
 
-<!-- TERMINAL BLOCK 4 -->
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=%3E_Cloud+And+Deployment+Fabric&fontSize=15&fontColor=8B5CF6&fontAlignY=50" alt="Terminal Header" />
+<!-- STACK BLOCK 4 -->
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=Cloud+%26+Databases&fontSize=15&fontColor=8B5CF6&fontAlignY=50" alt="Cloud & Databases" />
 <br/>
 <img src="https://skillicons.dev/icons?i=aws,docker,linux,postgresql,supabase,vercel&theme=dark" height="42" alt="Cloud Fabric" />
 
@@ -140,10 +139,10 @@ class Astreon implements Builder {
 <br/>
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     SECTION 4 — FLAGSHIP OPERATIONS (2x2 GRID)
+     SECTION 4 — FEATURED PROJECTS (2x2 GRID)
      ═══════════════════════════════════════════════════════════════════════════ -->
 
-<b><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Fire.png" width="28" align="absmiddle" alt="Fire"/> Flagship Operations</b>
+<b><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Fire.png" width="28" align="absmiddle" alt="Fire"/> Featured Projects</b>
 <br/><br/>
 
 <table width="100%">
@@ -155,7 +154,7 @@ class Astreon implements Builder {
     </td>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/Hey-Astreon/COCO-AI">🧠 Coco AI (Desktop Copilot)</a></h3>
-      <p><b>Stack:</b> <code>Electron</code> <code>Deepgram</code> <code>Gemini</code> &nbsp;|&nbsp; <img src="https://img.shields.io/badge/STEALTH_AI-8B5CF6?style=flat-square&labelColor=0D1117" alt="Stealth AI" /></p>
+      <p><b>Stack:</b> <code>Electron</code> <code>Deepgram</code> <code>Gemini</code> &nbsp;|&nbsp; <img src="https://img.shields.io/badge/DESKTOP_AI-8B5CF6?style=flat-square&labelColor=0D1117" alt="Desktop AI" /></p>
       <p>Win32 stealth interview &amp; assessment copilot with live STT, 3-tier AI failover (Groq/NIM/Gemini), token broker, and auto-updater.</p>
     </td>
   </tr>
@@ -163,7 +162,7 @@ class Astreon implements Builder {
     <td width="50%" valign="top">
       <h3><a href="https://github.com/Hey-Astreon/Astra-Vision">🔭 Astra Vision</a></h3>
       <p><b>Stack:</b> <code>JS</code> <code>Computer Vision</code> &nbsp;|&nbsp; <img src="https://img.shields.io/badge/PUBLIC-4ADE80?style=flat-square&labelColor=0D1117" alt="Public" /></p>
-      <p>Next-generation visual perception, screen analysis, and real-time processing engine.</p>
+      <p>Visual perception, screen analysis, and real-time processing engine.</p>
     </td>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/Hey-Astreon/Zero-Knowledge-Password-Manager">🔐 ZK Password Vault</a></h3>
@@ -173,18 +172,9 @@ class Astreon implements Builder {
   </tr>
 </table>
 
-<details>
-<summary><b>📂 Additional Active Systems (SEMBIOTE-Ai &amp; Aura Insights)</b></summary>
 <br/>
 
-- **[🛸 SEMBIOTE-Ai](https://github.com/Hey-Astreon/SEMBIOTE-Ai)** (`C#` `.NET`) — *The core mutualistic bridge for secure intelligence extraction.*
-- **[📚 Aura Insights](https://github.com/Hey-Astreon/Aura-Insights-AI-Book-Intelligence)** (`Python` `AI`) — *Neural intelligence layer for literary data extraction.*
-
-</details>
-
-<br/>
-
-<b><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Satellite%20Antenna.png" width="28" align="absmiddle" alt="Radar"/> Sovereign Architecture Blueprint</b>
+<b><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Satellite%20Antenna.png" width="28" align="absmiddle" alt="Architecture"/> System Architecture</b>
 <br/><br/>
 
 </div>
@@ -197,9 +187,9 @@ flowchart LR
     classDef hub fill:#161B22,stroke:#00F2FF,stroke-width:3px,color:#00F2FF;
     classDef ops fill:#161B22,stroke:#F59E0B,stroke-width:2px,color:#F59E0B;
 
-    L1[Core Logic]:::core --> HUB{{Sovereign Orchestrator}}:::hub
-    AI[Neural Engine]:::ai --> HUB
-    L2[Cloud Fabric]:::infra --> HUB
+    L1[Core Languages]:::core --> HUB{{Astreon Stack}}:::hub
+    AI[AI & Vision]:::ai --> HUB
+    L2[Cloud & DBs]:::infra --> HUB
 
     HUB --> P1[[Stride OS]]:::ops
     HUB --> P2[[Coco AI]]:::ops
@@ -210,11 +200,11 @@ flowchart LR
 <br/>
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     SECTION 5 — SYSTEM CORE AUDIT LOG
+     SECTION 5 — RECENT GITHUB ACTIVITY
      ═══════════════════════════════════════════════════════════════════════════ -->
 
 <div align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=%3E_System+Core+Audit+Log&fontSize=15&fontColor=00F2FF&fontAlignY=50" alt="Terminal Header" />
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=Recent+GitHub+Activity&fontSize=15&fontColor=00F2FF&fontAlignY=50" alt="Recent GitHub Activity" />
 </div>
 
 <br/>
@@ -222,11 +212,11 @@ flowchart LR
 <div align="left">
 
 <!-- START_AUDIT_LOG -->
-**`>_ SYSTEM_LAST_AUDITED: 2026-12-26 11:56:30 UTC`**
+**`Last Updated: 2026-12-26 12:20:27 UTC`**
 
-### 📡 Intelligence Feed — Recent Extractions:
+### Recent Commits
 
-*- System idle. Monitoring background network traffic...*
+*- No recent public pushes yet.*
 
 <!-- END_AUDIT_LOG -->
 
@@ -235,42 +225,42 @@ flowchart LR
 <br/>
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     SECTION 6 — MACRO ARCHITECTURE & CONTRIBUTION SNAKE
+     SECTION 6 — 3D CONTRIBUTION SKYLINE & SNAKE
      ═══════════════════════════════════════════════════════════════════════════ -->
 
 <div align="center">
-  <h3>🏙️ MACRO ARCHITECTURE — 3D SKYLINE &amp; ACTIVITY</h3>
-  <img src="profile-3d-contrib/profile-night-view.svg" alt="Sovereign 3D Skyline" width="100%" />
+  <h3>🏙️ 3D Contribution Skyline &amp; Activity</h3>
+  <img src="profile-3d-contrib/profile-night-view.svg" alt="3D Contribution Skyline" width="100%" />
   <br/><br/>
-  <img src="https://raw.githubusercontent.com/Hey-Astreon/Hey-Astreon/output/github-contribution-grid-snake-dark.svg" alt="Sovereign Snake" width="100%" />
+  <img src="https://raw.githubusercontent.com/Hey-Astreon/Hey-Astreon/output/github-contribution-grid-snake-dark.svg" alt="Contribution Snake" width="100%" />
 </div>
 
 <br/>
 
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     SECTION 7 — FOOTER & INTERACTIVE COMMAND HUB
+     SECTION 7 — FOOTER & MESSAGE HUB
      ═══════════════════════════════════════════════════════════════════════════ -->
 
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3000&pause=1000&color=00F2FF&center=true&vCenter=true&width=750&height=38&lines=%3E_SYSTEM_ACTIVE_//_SHIELD_ENGAGED;%3E_GHOST_MODE_ENABLED;%3E_ALL_SYSTEMS_NOMINAL;%3E_CONNECTION_SECURE" alt="Footer Status" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3000&pause=1000&color=00F2FF&center=true&vCenter=true&width=750&height=38&lines=Thanks+for+visiting!;Open+to+Remote+Internships;Built+with+TypeScript+%26+Python;npx+hey-astreon" alt="Footer Status" />
 
 <br/>
 
-<h3><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/High%20Voltage.png" width="24" align="absmiddle" alt="Zap"/> Engineered with precision. Deployed with purpose.</h3>
+<h3><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/High%20Voltage.png" width="24" align="absmiddle" alt="Zap"/> Practical engineering. Built to ship.</h3>
 <p><i>"Build what others say is impossible."</i></p>
 
-<a href="https://github.com/Hey-Astreon/Hey-Astreon/issues/new?title=SECURE_TRANSMISSION&body=%3E_INITIATING_COMMUNICATION...%0A%0A%5B+TYPE_YOUR_MESSAGE_HERE+%5D">
-  <img src="https://img.shields.io/badge/OPEN_SECURE_CHANNEL-00F2FF?style=for-the-badge&logo=codestream&logoColor=0D1117" height="32" alt="Open Secure Channel" />
+<a href="https://github.com/Hey-Astreon/Hey-Astreon/issues/new?title=HELLO_ASTREON&body=Hi+Roushan%2C%0A%0A">
+  <img src="https://img.shields.io/badge/SEND_A_MESSAGE-00F2FF?style=for-the-badge&logo=codestream&logoColor=0D1117" height="32" alt="Send a Message" />
 </a>&nbsp;&nbsp;
-<a href="https://github.com/Hey-Astreon/Hey-Astreon/issues/new?title=GUESTBOOK_PING&body=%3E_HELLO_ASTREON!%0A%0AVisitor+Name%3A+%0AFeedback%3A+">
-  <img src="https://img.shields.io/badge/GUESTBOOK_PING-8B5CF6?style=for-the-badge&logo=github&logoColor=FFFFFF" height="32" alt="Guestbook Ping" />
+<a href="https://github.com/Hey-Astreon/Hey-Astreon/issues/new?title=GUESTBOOK_PING&body=Name%3A+%0AMessage%3A+">
+  <img src="https://img.shields.io/badge/SIGN_GUESTBOOK-8B5CF6?style=for-the-badge&logo=github&logoColor=FFFFFF" height="32" alt="Sign Guestbook" />
 </a>
 
 <br/><br/>
 
 <!-- START_TRANSMISSIONS -->
-> **`[2026-05-12]`** **`Hey-Astreon`**: Intelligence processed. The ghost in the machine is watching.
+> **`[2026-12-26]`** **`Hey-Astreon`**: Profile refreshed — feel free to reach out or run `npx hey-astreon`.
 <!-- END_TRANSMISSIONS -->
 
 <br/>
