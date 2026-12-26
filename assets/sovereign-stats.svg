@@ -13,7 +13,7 @@
   <g font-family="Segoe UI, Ubuntu, sans-serif">
     <rect x="20" y="50" width="118" height="52" rx="7" fill="#161B22" stroke="#21262D"/>
     <text x="32" y="70" fill="#8B949E" font-size="10.5">TOTAL COMMITS</text>
-    <text x="32" y="92" fill="#00F2FF" font-size="18" font-weight="700">890+</text>
+    <text x="32" y="92" fill="#00F2FF" font-size="18" font-weight="700">877</text>
 
     <rect x="148" y="50" width="118" height="52" rx="7" fill="#161B22" stroke="#21262D"/>
     <text x="160" y="70" fill="#8B949E" font-size="10.5">PUBLIC REPOS</text>
