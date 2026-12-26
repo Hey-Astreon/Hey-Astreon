@@ -84,7 +84,7 @@ class Astreon implements Developer {
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=35&width=900&text=GitHub+Activity+%26+Stats&fontSize=14&fontColor=00F2FF&fontAlignY=50" width="100%" alt="GitHub Activity & Stats" />
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=35&width=900&text=GitHub+Activity+and+Stats&fontSize=14&fontColor=00F2FF&fontAlignY=50" width="100%" alt="GitHub Activity and Stats" />
 
 <br/><br/>
 
@@ -106,14 +106,14 @@ class Astreon implements Developer {
 <br/><br/>
 
 <!-- STACK BLOCK 2 -->
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=Frameworks+%26+Runtime&fontSize=15&fontColor=8B5CF6&fontAlignY=50" alt="Frameworks & Runtime" />
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=Frameworks+and+Runtime&fontSize=15&fontColor=8B5CF6&fontAlignY=50" alt="Frameworks and Runtime" />
 <br/>
 <img src="https://skillicons.dev/icons?i=nextjs,react,electron,nodejs,dotnet,fastapi&theme=dark" height="42" alt="Frameworks" />
 
 <br/><br/>
 
 <!-- STACK BLOCK 3 (Balanced 4x2 Grid) -->
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=AI+%26+ML+Stack&fontSize=15&fontColor=00F2FF&fontAlignY=50" alt="AI & ML Stack" />
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=AI+and+ML+Stack&fontSize=15&fontColor=00F2FF&fontAlignY=50" alt="AI and ML Stack" />
 <br/>
 <img src="https://img.shields.io/badge/LANGCHAIN-1A3B31?style=for-the-badge&logo=langchain&logoColor=white" height="28" alt="LangChain" />&nbsp;
 <img src="https://img.shields.io/badge/OPENAI-412991?style=for-the-badge&logo=openai&logoColor=white" height="28" alt="OpenAI" />&nbsp;
@@ -128,7 +128,7 @@ class Astreon implements Developer {
 <br/><br/>
 
 <!-- STACK BLOCK 4 -->
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=Cloud+%26+Databases&fontSize=15&fontColor=8B5CF6&fontAlignY=50" alt="Cloud & Databases" />
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0D1117&height=30&width=420&text=Cloud+and+Databases&fontSize=15&fontColor=8B5CF6&fontAlignY=50" alt="Cloud and Databases" />
 <br/>
 <img src="https://skillicons.dev/icons?i=aws,docker,linux,postgresql,supabase,vercel&theme=dark" height="42" alt="Cloud Fabric" />
 
