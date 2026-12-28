@@ -29,7 +29,7 @@ jobs:
           git config --local user.name "Hey-Astreon"
           git config --local user.email "playboxstation460@gmail.com"
 
-          git add README.md assets/pixel-studio.svg assets/dev-holo-card.svg assets/language-orbit.svg assets/ops-status.svg assets/commit-equalizer.svg
+          git add README.md assets/pixel-studio.svg assets/dev-holo-card.svg assets/language-orbit.svg assets/ops-status.svg assets/commit-equalizer.svg assets/terminal-resume.svg assets/architecture-map.svg
           git diff --staged --quiet || git commit -m "chore(profile): refresh v4.0 SVGs and live stats [skip ci]"
 
           HOUR=$(date -u +%H)

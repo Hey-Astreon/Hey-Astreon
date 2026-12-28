@@ -15,6 +15,7 @@ WEATHER_URL = "https://api.open-meteo.com/v1/forecast?latitude=25.5941&longitude
 STRIDE_URL = "https://astrework.app"
 COCO_RELEASE_URL = f"https://api.github.com/repos/{USERNAME}/COCO-AI/releases/latest"
 BROKER_HEALTH_URL = "https://csntdpytzqcwceikdfyz.supabase.co/functions/v1/health"
+NPM_PKG_URL = "https://registry.npmjs.org/hey-astreon"
 
 
 def clean_commit_msg(message):
@@ -606,6 +607,139 @@ def render_commit_equalizer_svg(weekly_counts, total_year):
 '''
 
 
+def render_terminal_resume_svg(npm_version):
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="64" viewBox="0 0 840 64" fill="none">
+  <defs>
+    <linearGradient id="termBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F2FF"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#4ADE80"/>
+    </linearGradient>
+    <linearGradient id="termGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F2FF" stop-opacity="0.10"/>
+      <stop offset="55%" stop-color="#8B5CF6" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes blinkCur {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+    @keyframes pulseNpm {{ 0%, 100% {{ opacity: 0.55; }} 50% {{ opacity: 1; }} }}
+    .cur {{ animation: blinkCur 1s infinite; }}
+    .npmdot {{ animation: pulseNpm 2s ease-in-out infinite; }}
+  </style>
+  <rect x="1" y="1" width="838" height="62" rx="12" fill="#0D1117"/>
+  <rect x="1" y="1" width="838" height="62" rx="12" fill="url(#termGlow)" stroke="url(#termBorder)" stroke-width="1.5"/>
+
+  <circle cx="24" cy="32" r="5" fill="#EF4444" opacity="0.9"/>
+  <circle cx="40" cy="32" r="5" fill="#F59E0B" opacity="0.9"/>
+  <circle cx="56" cy="32" r="5" fill="#4ADE80" opacity="0.9"/>
+  <line x1="76" y1="16" x2="76" y2="48" stroke="#21262D" stroke-width="1.2"/>
+
+  <text x="94" y="25" fill="#8B949E" font-family="Segoe UI, Ubuntu, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">INTERACTIVE TERMINAL RESUME</text>
+  <text x="94" y="46" fill="#00F2FF" font-family="Consolas, monospace" font-size="17" font-weight="700">$</text>
+  <text x="112" y="46" fill="#E6EDF3" font-family="Consolas, monospace" font-size="17" font-weight="700">npx hey-astreon</text>
+  <rect x="275" y="32" width="8" height="16" rx="1.5" fill="#00F2FF" class="cur"/>
+
+  <text x="646" y="36" text-anchor="end" fill="#8B949E" font-family="Consolas, monospace" font-size="10.5">Copy below to run</text>
+  <rect x="662" y="18" width="156" height="28" rx="14" fill="#161B22" stroke="#4ADE80" stroke-opacity="0.65" stroke-width="1.1"/>
+  <circle cx="678" cy="32" r="4" fill="#4ADE80" class="npmdot"/>
+  <text x="690" y="35.5" fill="#E6EDF3" font-family="Consolas, monospace" font-size="10.5" font-weight="700">npm v{xml_escape(npm_version)}</text>
+  <text x="803" y="35.5" text-anchor="end" fill="#4ADE80" font-family="Consolas, monospace" font-size="11" font-weight="700">&#x2197;</text>
+</svg>
+'''
+
+
+def render_architecture_map_svg():
+    return '''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="252" viewBox="0 0 840 252" fill="none">
+  <defs>
+    <linearGradient id="archBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F2FF" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#4ADE80" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="hubHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00F2FF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00F2FF"/>
+    </marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8B5CF6"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ADE80"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+  <style>
+    @keyframes flowDash { to { stroke-dashoffset: -22; } }
+    @keyframes hubPulse { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+    .flow { stroke-dasharray: 6 5; animation: flowDash 1.6s linear infinite; }
+    .hubRing { animation: hubPulse 2.8s ease-in-out infinite; }
+  </style>
+
+  <rect x="1" y="1" width="838" height="250" rx="12" fill="#0D1117" stroke="url(#archBorder)" stroke-width="1.3"/>
+  <text x="20" y="28" fill="#00F2FF" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5">STACK &amp; PROJECT MAP</text>
+  <text x="820" y="28" text-anchor="end" fill="#8B949E" font-family="Consolas, monospace" font-size="10">CORE CAPABILITIES -&gt; SHIPPED SYSTEMS</text>
+  <line x1="20" y1="39" x2="820" y2="39" stroke="#21262D"/>
+
+  <path d="M 212 84 C 272 84, 278 134, 336 134" stroke="#00F2FF" stroke-width="1.8" fill="none" opacity="0.85" class="flow" marker-end="url(#arrCyan)"/>
+  <path d="M 212 145 L 334 145" stroke="#8B5CF6" stroke-width="1.8" fill="none" opacity="0.9" class="flow" marker-end="url(#arrViolet)"/>
+  <path d="M 212 206 C 272 206, 278 156, 336 156" stroke="#4ADE80" stroke-width="1.8" fill="none" opacity="0.85" class="flow" marker-end="url(#arrGreen)"/>
+
+  <path d="M 504 130 C 562 130, 566 75, 622 75" stroke="#00F2FF" stroke-width="1.8" fill="none" opacity="0.85" class="flow" marker-end="url(#arrCyan)"/>
+  <path d="M 504 140 C 562 140, 566 122, 622 122" stroke="#8B5CF6" stroke-width="1.8" fill="none" opacity="0.9" class="flow" marker-end="url(#arrViolet)"/>
+  <path d="M 504 150 C 562 150, 566 168, 622 168" stroke="#4ADE80" stroke-width="1.8" fill="none" opacity="0.85" class="flow" marker-end="url(#arrGreen)"/>
+  <path d="M 504 160 C 562 160, 566 215, 622 215" stroke="#F59E0B" stroke-width="1.8" fill="none" opacity="0.85" class="flow" marker-end="url(#arrAmber)"/>
+
+  <g font-family="Segoe UI, Ubuntu, sans-serif">
+    <rect x="24" y="61" width="188" height="46" rx="9" fill="#161B22" stroke="#00F2FF" stroke-width="1.5"/>
+    <text x="40" y="81" fill="#E6EDF3" font-size="12" font-weight="700">Core Languages</text>
+    <text x="40" y="97" fill="#8B949E" font-family="Consolas, monospace" font-size="9.5">TS &#183; Python &#183; C# &#183; JS</text>
+
+    <rect x="24" y="122" width="188" height="46" rx="9" fill="#161B22" stroke="#8B5CF6" stroke-width="1.5"/>
+    <text x="40" y="142" fill="#E6EDF3" font-size="12" font-weight="700">AI &amp; Vision</text>
+    <text x="40" y="158" fill="#8B949E" font-family="Consolas, monospace" font-size="9.5">Gemini &#183; Groq &#183; Deepgram</text>
+
+    <rect x="24" y="183" width="188" height="46" rx="9" fill="#161B22" stroke="#4ADE80" stroke-width="1.5"/>
+    <text x="40" y="203" fill="#E6EDF3" font-size="12" font-weight="700">Cloud &amp; Databases</text>
+    <text x="40" y="219" fill="#8B949E" font-family="Consolas, monospace" font-size="9.5">Turso &#183; Supabase &#183; Docker</text>
+  </g>
+
+  <ellipse cx="420" cy="145" rx="94" ry="52" fill="url(#hubHalo)"/>
+  <polygon points="362,107 478,107 506,145 478,183 362,183 334,145" fill="#161B22" stroke="#00F2FF" stroke-width="2.2" class="hubRing"/>
+  <polygon points="366,112 474,112 499,145 474,178 366,178 341,145" fill="none" stroke="#8B5CF6" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="420" y="141" text-anchor="middle" fill="#00F2FF" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.4">ASTREON STACK</text>
+  <text x="420" y="158" text-anchor="middle" fill="#8B949E" font-family="Consolas, monospace" font-size="9.5">Full-Stack &amp; AI Builder</text>
+
+  <g font-family="Segoe UI, Ubuntu, sans-serif">
+    <rect x="628" y="56" width="188" height="38" rx="8" fill="#161B22" stroke="#00F2FF" stroke-opacity="0.85" stroke-width="1.3"/>
+    <circle cx="645" cy="75" r="4" fill="#00F2FF"/>
+    <text x="657" y="72" fill="#E6EDF3" font-size="11.5" font-weight="700">Stride OS</text>
+    <text x="657" y="86" fill="#8B949E" font-family="Consolas, monospace" font-size="9">Next.js 16 &#183; Career OS</text>
+
+    <rect x="628" y="103" width="188" height="38" rx="8" fill="#161B22" stroke="#8B5CF6" stroke-opacity="0.85" stroke-width="1.3"/>
+    <circle cx="645" cy="122" r="4" fill="#8B5CF6"/>
+    <text x="657" y="119" fill="#E6EDF3" font-size="11.5" font-weight="700">Coco AI</text>
+    <text x="657" y="133" fill="#8B949E" font-family="Consolas, monospace" font-size="9">Electron &#183; Desktop Copilot</text>
+
+    <rect x="628" y="149" width="188" height="38" rx="8" fill="#161B22" stroke="#4ADE80" stroke-opacity="0.85" stroke-width="1.3"/>
+    <circle cx="645" cy="168" r="4" fill="#4ADE80"/>
+    <text x="657" y="165" fill="#E6EDF3" font-size="11.5" font-weight="700">Astra Vision</text>
+    <text x="657" y="179" fill="#8B949E" font-family="Consolas, monospace" font-size="9">JS &#183; Visual Perception</text>
+
+    <rect x="628" y="196" width="188" height="38" rx="8" fill="#161B22" stroke="#F59E0B" stroke-opacity="0.85" stroke-width="1.3"/>
+    <circle cx="645" cy="215" r="4" fill="#F59E0B"/>
+    <text x="657" y="212" fill="#E6EDF3" font-size="11.5" font-weight="700">ZK Password Vault</text>
+    <text x="657" y="226" fill="#8B949E" font-family="Consolas, monospace" font-size="9">Client-Side Crypto</text>
+  </g>
+</svg>
+'''
+
+
 def main():
     print(f"Generating v4.0 Profile Assets for {USERNAME}...")
     token = os.getenv("GITHUB_TOKEN")
@@ -722,8 +856,16 @@ def main():
         ("TypeScript", 70), ("C#", 16), ("Python", 6), ("JavaScript", 5), ("HTML", 3)
     ]
 
-    # 4. Patna weather + live service checks
+    # 4. Patna weather + live service checks + npm version
     weather_cond, weather_label = fetch_patna_weather()
+    npm_version = "1.0.1"
+    try:
+        pkg = gh_get(NPM_PKG_URL, {"User-Agent": "Astreon-Profile-v4"}, timeout=6)
+        latest = pkg.get("dist-tags", {}).get("latest")
+        if latest:
+            npm_version = latest
+    except Exception:
+        pass
     coco_tag = "v1.0.52"
     try:
         rel = gh_get(COCO_RELEASE_URL, headers, timeout=8)
@@ -751,6 +893,8 @@ def main():
         "assets/language-orbit.svg": render_language_orbit_svg(sorted_langs),
         "assets/ops-status.svg": render_ops_status_svg(services, timestamp_short),
         "assets/commit-equalizer.svg": render_commit_equalizer_svg(weekly_counts, total_year),
+        "assets/terminal-resume.svg": render_terminal_resume_svg(npm_version),
+        "assets/architecture-map.svg": render_architecture_map_svg(),
     }
     for path, content in outputs.items():
         ET.fromstring(content)  # Fail fast if any SVG is invalid XML

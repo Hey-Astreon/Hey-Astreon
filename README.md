@@ -14,17 +14,21 @@
 <br/>
 
 <!-- SOCIAL LINKS (Balanced Single Row) -->
-<a href="https://www.astreon.me/"><img src="https://img.shields.io/badge/Portfolio-astreon.me-0D1117?style=flat-square&logo=vercel&logoColor=00F2FF" height="28" alt="Portfolio" /></a>&nbsp;
-<a href="https://www.linkedin.com/in/roushan-kumar-ab4b19250/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0D1117?style=flat-square&logo=linkedin&logoColor=00F2FF" height="28" alt="LinkedIn" /></a>&nbsp;
-<a href="mailto:roushanraut404@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-0D1117?style=flat-square&logo=gmail&logoColor=00F2FF" height="28" alt="Email" /></a>&nbsp;
-<a href="https://www.instagram.com/its_astreon"><img src="https://img.shields.io/badge/Instagram-@its__astreon-0D1117?style=flat-square&logo=instagram&logoColor=00F2FF" height="28" alt="Instagram" /></a>&nbsp;
-<a href="https://discord.com/users/its_astreon"><img src="https://img.shields.io/badge/Discord-its__astreon-0D1117?style=flat-square&logo=discord&logoColor=00F2FF" height="28" alt="Discord" /></a>
+<a href="https://www.astreon.me/"><img src="https://img.shields.io/badge/Portfolio-astreon.me-0D1117?style=flat-square&logo=vercel&logoColor=00F2FF" height="23" alt="Portfolio" /></a>&nbsp;
+<a href="https://www.linkedin.com/in/roushan-kumar-ab4b19250/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0D1117?style=flat-square&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzAwRjJGRiI+PHBhdGggZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYTIuMDYyIDIuMDYyIDAgMDEtMi4wNjMtMi4wNjUgMi4wNjQgMi4wNjQgMCAxMTIuMDYzIDIuMDY1em0xLjc4MiAxMy4wMTlIMy41NTVWOWgzLjU2NHYxMS40NTJ6TTIyLjIyNSAwSDEuNzcxQy43OTIgMCAwIC43NzQgMCAxLjcyOXYyMC41NDJDMCAyMy4yMjcuNzkyIDI0IDEuNzcxIDI0aDIwLjQ1MUMyMy4yIDI0IDI0IDIzLjIyNyAyNCAyMi4yNzFWMS43MjlDMjQgLjc3NCAyMy4yIDAgMjIuMjIyIDBoLjAwM3oiLz48L3N2Zz4%3D" height="23" alt="LinkedIn" /></a>&nbsp;
+<a href="mailto:roushanraut404@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-0D1117?style=flat-square&logo=gmail&logoColor=00F2FF" height="23" alt="Email" /></a>&nbsp;
+<a href="https://www.instagram.com/its_astreon"><img src="https://img.shields.io/badge/Instagram-@its__astreon-0D1117?style=flat-square&logo=instagram&logoColor=00F2FF" height="23" alt="Instagram" /></a>&nbsp;
+<a href="https://discord.com/users/its_astreon"><img src="https://img.shields.io/badge/Discord-its__astreon-0D1117?style=flat-square&logo=discord&logoColor=00F2FF" height="23" alt="Discord" /></a>
 
 <br/><br/>
 
-> **Quick Terminal Resume:** `npx hey-astreon`
+<a href="https://www.npmjs.com/package/hey-astreon"><img src="./assets/terminal-resume.svg" alt="Interactive Terminal Resume: npx hey-astreon" width="100%" /></a>
 
 </div>
+
+```bash
+npx hey-astreon
+```
 
 ---
 
@@ -97,23 +101,9 @@
 
 <br/>
 
-```mermaid
-flowchart LR
-    classDef core fill:#0D1117,stroke:#00F2FF,stroke-width:2px,color:#E6EDF3;
-    classDef ai fill:#0D1117,stroke:#8B5CF6,stroke-width:2px,color:#E6EDF3;
-    classDef infra fill:#0D1117,stroke:#4ADE80,stroke-width:2px,color:#E6EDF3;
-    classDef hub fill:#161B22,stroke:#00F2FF,stroke-width:3px,color:#00F2FF;
-    classDef ops fill:#161B22,stroke:#F59E0B,stroke-width:2px,color:#F59E0B;
-
-    L1[Core Languages]:::core --> HUB{{Astreon Stack}}:::hub
-    AI[AI & Vision]:::ai --> HUB
-    L2[Cloud & DBs]:::infra --> HUB
-
-    HUB --> P1[[Stride OS]]:::ops
-    HUB --> P2[[Coco AI]]:::ops
-    HUB --> P3[[Astra Vision]]:::ops
-    HUB --> P4[[ZK Vault]]:::ops
-```
+<div align="center">
+<img src="./assets/architecture-map.svg" alt="Stack and Project Map" width="100%" />
+</div>
 
 ---
 
@@ -136,7 +126,7 @@ flowchart LR
 <br/>
 
 <!-- START_AUDIT_LOG -->
-**`Last Updated: 2026-12-28 17:01:32 UTC`**
+**`Last Updated: 2026-12-28 17:12:43 UTC`**
 
 ### Recent Commits
 
@@ -150,17 +140,12 @@ flowchart LR
 
 <p><b>Practical engineering. Built to ship.</b> · <i>"Build what others say is impossible."</i></p>
 
-<a href="https://github.com/Hey-Astreon/Hey-Astreon/issues/new?title=HELLO_ASTREON&body=Hi+Roushan%2C%0A%0A">
-  <img src="https://img.shields.io/badge/SEND_A_MESSAGE-00F2FF?style=for-the-badge&logo=codestream&logoColor=0D1117" height="30" alt="Send a Message" />
-</a>&nbsp;&nbsp;
-<a href="https://github.com/Hey-Astreon/Hey-Astreon/issues/new?title=GUESTBOOK_PING&body=Name%3A+%0AMessage%3A+">
-  <img src="https://img.shields.io/badge/SIGN_GUESTBOOK-8B5CF6?style=for-the-badge&logo=github&logoColor=FFFFFF" height="30" alt="Sign Guestbook" />
-</a>
+<a href="https://github.com/Hey-Astreon/Hey-Astreon/issues/new?title=HELLO_ASTREON&body=Hi+Roushan%2C%0A%0A"><img src="https://img.shields.io/badge/SEND_A_MESSAGE-00F2FF?style=for-the-badge&logo=codestream&logoColor=0D1117" height="30" alt="Send a Message" /></a>&nbsp;&nbsp;<a href="https://github.com/Hey-Astreon/Hey-Astreon/issues/new?title=GUESTBOOK_PING&body=Name%3A+%0AMessage%3A+"><img src="https://img.shields.io/badge/SIGN_GUESTBOOK-8B5CF6?style=for-the-badge&logo=github&logoColor=FFFFFF" height="30" alt="Sign Guestbook" /></a>
 
 <br/><br/>
 
 <!-- START_TRANSMISSIONS -->
-> **`[2026-12-26]`** **`Hey-Astreon`**: Profile refreshed — feel free to reach out or run `npx hey-astreon`.
+<p><sub><code>[2026-12-26]</code> <b>Hey-Astreon</b>: Profile refreshed — feel free to reach out or run <code>npx hey-astreon</code>.</sub></p>
 <!-- END_TRANSMISSIONS -->
 
 </div>
