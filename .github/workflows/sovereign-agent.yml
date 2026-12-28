@@ -1,9 +1,9 @@
-name: Sovereign Autonomous Agent
+name: Profile v4 Auto-Refresh
 
 on:
   schedule:
-    - cron: '15 */6 * * *' # Refreshes Pixel Studio & telemetry every 6 hours
-  workflow_dispatch: # Allows manual trigger from the Actions tab
+    - cron: '15 */6 * * *' # Refreshes Pixel Studio, weather, stats, orbit & equalizer every 6h
+  workflow_dispatch:
 
 jobs:
   audit-and-update:
@@ -19,20 +19,19 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Execute Sovereign Audit Protocol
+      - name: Generate v4.0 Self-Hosted SVG Suite
         run: python scripts/autonomous_audit.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Commit Telemetry & Daily Heartbeat
+      - name: Commit Assets & Daily Heartbeat
         run: |
           git config --local user.name "Hey-Astreon"
           git config --local user.email "playboxstation460@gmail.com"
 
-          git add README.md assets/sovereign-stats.svg assets/sovereign-langs.svg assets/pixel-studio.svg
-          git diff --staged --quiet || git commit -m "chore(agent): refresh Pixel Studio and telemetry SVGs [skip ci]"
+          git add README.md assets/pixel-studio.svg assets/dev-holo-card.svg assets/language-orbit.svg assets/ops-status.svg assets/commit-equalizer.svg
+          git diff --staged --quiet || git commit -m "chore(profile): refresh v4.0 SVGs and live stats [skip ci]"
 
-          # Random 1-5 daily heartbeat commits once per day (00:00-05:59 UTC or manual run)
           HOUR=$(date -u +%H)
           if [ "$HOUR" -lt 6 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             COUNT=$((RANDOM % 5 + 1))
@@ -43,4 +42,4 @@ jobs:
             done
           fi
 
-          git push
+          git pull --rebase origin main && git push

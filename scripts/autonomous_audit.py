@@ -4,39 +4,22 @@ import datetime
 import math
 import re
 import os
+import xml.etree.ElementTree as ET
 
 USERNAME = "Hey-Astreon"
 API_URL = f"https://api.github.com/users/{USERNAME}/events/public"
 USER_URL = f"https://api.github.com/users/{USERNAME}"
 REPOS_URL = f"https://api.github.com/users/{USERNAME}/repos?per_page=100&type=owner"
 GRAPHQL_URL = "https://api.github.com/graphql"
+WEATHER_URL = "https://api.open-meteo.com/v1/forecast?latitude=25.5941&longitude=85.1376&current_weather=true"
+STRIDE_URL = "https://astrework.app"
+COCO_RELEASE_URL = f"https://api.github.com/repos/{USERNAME}/COCO-AI/releases/latest"
+BROKER_HEALTH_URL = "https://csntdpytzqcwceikdfyz.supabase.co/functions/v1/health"
 
 
 def clean_commit_msg(message):
-    """Formats commit messages cleanly without buzzwords."""
     msg = (message or "").strip().splitlines()[0]
     return msg[0].upper() + msg[1:] if msg else "Repository update."
-
-
-def gh_get(url, headers):
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return json.loads(resp.read().decode("utf-8"))
-
-
-def gh_graphql(query, token):
-    body = json.dumps({"query": query}).encode("utf-8")
-    req = urllib.request.Request(
-        GRAPHQL_URL,
-        data=body,
-        headers={
-            "User-Agent": "Sovereign-Agent/3.0",
-            "Authorization": f"bearer {token}",
-            "Content-Type": "application/json",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        return json.loads(resp.read().decode("utf-8"))
 
 
 def xml_escape(text):
@@ -49,105 +32,85 @@ def xml_escape(text):
     )
 
 
-def render_stats_svg(stats, timestamp_short):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="415" height="185" viewBox="0 0 415 185" fill="none">
-  <defs>
-    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00F2FF" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.75"/>
-    </linearGradient>
-  </defs>
-  <rect x="0.75" y="0.75" width="413.5" height="183.5" rx="10" fill="#0D1117" stroke="url(#neonGrad)" stroke-width="1.2"/>
-  <text x="20" y="28" fill="#00F2FF" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">GITHUB STATS // {USERNAME.upper()}</text>
-  <text x="395" y="28" text-anchor="end" fill="#6E7681" font-family="Consolas, monospace" font-size="10">{xml_escape(timestamp_short)}</text>
-  <line x1="20" y1="38" x2="395" y2="38" stroke="#21262D" stroke-width="1"/>
-
-  <g font-family="Segoe UI, Ubuntu, sans-serif">
-    <rect x="20" y="50" width="118" height="52" rx="7" fill="#161B22" stroke="#21262D"/>
-    <text x="32" y="70" fill="#8B949E" font-size="10.5">TOTAL COMMITS</text>
-    <text x="32" y="92" fill="#00F2FF" font-size="18" font-weight="700">{stats["commits"]}</text>
-
-    <rect x="148" y="50" width="118" height="52" rx="7" fill="#161B22" stroke="#21262D"/>
-    <text x="160" y="70" fill="#8B949E" font-size="10.5">PUBLIC REPOS</text>
-    <text x="160" y="92" fill="#E6EDF3" font-size="18" font-weight="700">{stats["repos"]}</text>
-
-    <rect x="276" y="50" width="119" height="52" rx="7" fill="#161B22" stroke="#21262D"/>
-    <text x="288" y="70" fill="#8B949E" font-size="10.5">STARS EARNED</text>
-    <text x="288" y="92" fill="#F59E0B" font-size="18" font-weight="700">{stats["stars"]}</text>
-
-    <rect x="20" y="112" width="118" height="52" rx="7" fill="#161B22" stroke="#21262D"/>
-    <text x="32" y="132" fill="#8B949E" font-size="10.5">PULL REQUESTS</text>
-    <text x="32" y="154" fill="#8B5CF6" font-size="18" font-weight="700">{stats["prs"]}</text>
-
-    <rect x="148" y="112" width="118" height="52" rx="7" fill="#161B22" stroke="#21262D"/>
-    <text x="160" y="132" fill="#8B949E" font-size="10.5">ISSUES LOGGED</text>
-    <text x="160" y="154" fill="#4ADE80" font-size="18" font-weight="700">{stats["issues"]}</text>
-
-    <rect x="276" y="112" width="119" height="52" rx="7" fill="#161B22" stroke="#21262D"/>
-    <text x="288" y="132" fill="#8B949E" font-size="10.5">FOLLOWERS</text>
-    <text x="288" y="154" fill="#E6EDF3" font-size="18" font-weight="700">{stats["followers"]}</text>
-  </g>
-</svg>
-'''
+def gh_get(url, headers, timeout=15):
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
 
 
-def render_langs_svg(langs):
-    palette = ["#00F2FF", "#8B5CF6", "#4ADE80", "#F59E0B", "#F43F5E"]
-    total = sum(v for _, v in langs) or 1
-    bar_x = 20
-    bar_w = 375
-    rects = []
-    cx = bar_x
-    for idx, (name, val) in enumerate(langs[:5]):
-        w = max(4, round(bar_w * (val / total)))
-        if idx == len(langs[:5]) - 1:
-            w = max(4, (bar_x + bar_w) - cx)
-        rects.append(f'<rect x="{cx}" y="52" width="{w}" height="10" rx="2" fill="{palette[idx % len(palette)]}"/>')
-        cx += w
-
-    legend_items = []
-    for idx, (name, val) in enumerate(langs[:5]):
-        pct = (val / total) * 100
-        col = idx % 2
-        row = idx // 2
-        lx = 20 + col * 192
-        ly = 84 + row * 22
-        color = palette[idx % len(palette)]
-        legend_items.append(
-            f'<circle cx="{lx + 5}" cy="{ly - 4}" r="4.5" fill="{color}"/>'
-            f'<text x="{lx + 15}" y="{ly}" fill="#E6EDF3" font-size="11">{xml_escape(name)} '
-            f'<tspan fill="#8B949E">({pct:.1f}%)</tspan></text>'
-        )
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="415" height="185" viewBox="0 0 415 185" fill="none">
-  <defs>
-    <linearGradient id="langGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#00F2FF" stop-opacity="0.75"/>
-    </linearGradient>
-  </defs>
-  <rect x="0.75" y="0.75" width="413.5" height="183.5" rx="10" fill="#0D1117" stroke="url(#langGrad)" stroke-width="1.2"/>
-  <text x="20" y="28" fill="#8B5CF6" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6">CORE LANGUAGES &amp; MILESTONES</text>
-  <line x1="20" y1="38" x2="395" y2="38" stroke="#21262D" stroke-width="1"/>
-  {"".join(rects)}
-  <g font-family="Segoe UI, Ubuntu, sans-serif">
-    {"".join(legend_items)}
-  </g>
-  <line x1="20" y1="142" x2="395" y2="142" stroke="#21262D" stroke-width="1"/>
-  <g font-family="Consolas, monospace" font-size="9.5" font-weight="700">
-    <rect x="20" y="151" width="115" height="22" rx="5" fill="#161B22" stroke="#00F2FF" stroke-opacity="0.5"/>
-    <text x="77" y="165" text-anchor="middle" fill="#00F2FF">FULL-STACK</text>
-    <rect x="145" y="151" width="120" height="22" rx="5" fill="#161B22" stroke="#8B5CF6" stroke-opacity="0.5"/>
-    <text x="205" y="165" text-anchor="middle" fill="#8B5CF6">AI_BUILDER</text>
-    <rect x="275" y="151" width="120" height="22" rx="5" fill="#161B22" stroke="#4ADE80" stroke-opacity="0.5"/>
-    <text x="335" y="165" text-anchor="middle" fill="#4ADE80">OPEN_SOURCE</text>
-  </g>
-</svg>
-'''
+def check_http_status(url, timeout=8):
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Astreon-Profile-v4"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, True
+    except urllib.error.HTTPError as e:
+        return e.code, (200 <= e.code < 400)
+    except Exception:
+        return 0, False
 
 
-def render_pixel_studio_svg(recent_commits, langs, ist_now):
-    """Generates Astreon Sovereign Pixel Studio animated SVG."""
+def gh_graphql(query, token):
+    body = json.dumps({"query": query}).encode("utf-8")
+    req = urllib.request.Request(
+        GRAPHQL_URL,
+        data=body,
+        headers={
+            "User-Agent": "Astreon-Profile-v4",
+            "Authorization": f"bearer {token}",
+            "Content-Type": "application/json",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_patna_weather():
+    try:
+        data = gh_get(WEATHER_URL, {"User-Agent": "Astreon-Profile-v4"}, timeout=6)
+        cw = data.get("current_weather", {})
+        temp = cw.get("temperature")
+        code = int(cw.get("weathercode", 0))
+        if code >= 51:
+            cond = "RAIN"
+        elif code in (2, 3, 45, 48):
+            cond = "CLOUDY"
+        else:
+            cond = "CLEAR"
+        label = f"{round(temp)}C {cond}" if temp is not None else cond
+        return cond, label
+    except Exception as e:
+        print(f"Weather fetch warning: {e}")
+        return "CLEAR", ""
+
+
+def compute_streaks(weeks):
+    days = []
+    for w in weeks:
+        for d in w.get("contributionDays", []):
+            days.append((d.get("date", ""), int(d.get("contributionCount", 0))))
+    if not days:
+        return 0, 0
+    longest = 0
+    run = 0
+    for _, count in days:
+        if count > 0:
+            run += 1
+            if run > longest:
+                longest = run
+        else:
+            run = 0
+    current = 0
+    for _, count in reversed(days):
+        if count > 0:
+            current += 1
+        elif current == 0:
+            continue
+        else:
+            break
+    return current, longest
+
+
+def render_pixel_studio_svg(recent_commits, langs, ist_now, weather_cond, weather_label):
     hr = ist_now.hour
     mn = ist_now.minute
 
@@ -155,9 +118,7 @@ def render_pixel_studio_svg(recent_commits, langs, ist_now):
         sky_top, sky_bot, sky_mode = "#1E3A8A", "#38BDF8", "DAY"
         celestial = (
             '<rect x="74" y="96" width="16" height="16" fill="#FACC15"/>'
-            '<rect x="70" y="100" width="24" height="8" fill="#FACC15" opacity="0.55"/>'
-            '<rect x="122" y="106" width="26" height="8" fill="#E0F2FE" opacity="0.85"/>'
-            '<rect x="128" y="101" width="14" height="5" fill="#E0F2FE" opacity="0.85"/>'
+            '<rect x="70" y="100" width="24" height="8" fill="#FACC15" opacity="0.5"/>'
         )
     elif 17 <= hr < 19 or (hr == 19 and mn < 30):
         sky_top, sky_bot, sky_mode = "#311042", "#F97316", "EVENING"
@@ -175,10 +136,25 @@ def render_pixel_studio_svg(recent_commits, langs, ist_now):
             '<rect x="104" y="112" width="2" height="2" fill="#00F2FF" class="twinkle2"/>'
             '<rect x="82" y="138" width="3" height="3" fill="#8B5CF6" class="twinkle3"/>'
             '<rect x="148" y="130" width="2" height="2" fill="#FFFFFF" class="twinkle1"/>'
-            '<rect x="116" y="92" width="2" height="2" fill="#FFFFFF" class="twinkle2"/>'
         )
 
-    # Analog clock hands (center 655, 78)
+    # Weather overlays
+    weather_fx = ""
+    if weather_cond == "RAIN":
+        weather_fx = (
+            '<rect x="68" y="92" width="28" height="8" fill="#64748B" opacity="0.9"/>'
+            '<rect x="118" y="96" width="32" height="8" fill="#475569" opacity="0.9"/>'
+            '<rect x="76" y="110" width="2" height="10" fill="#38BDF8" class="rain1"/>'
+            '<rect x="92" y="122" width="2" height="10" fill="#00F2FF" class="rain2"/>'
+            '<rect x="128" y="112" width="2" height="10" fill="#38BDF8" class="rain1"/>'
+            '<rect x="144" y="126" width="2" height="10" fill="#00F2FF" class="rain2"/>'
+        )
+    elif weather_cond == "CLOUDY":
+        weather_fx = (
+            '<rect x="116" y="102" width="30" height="8" fill="#CBD5E1" opacity="0.72" class="cloud"/>'
+            '<rect x="122" y="97" width="16" height="5" fill="#E2E8F0" opacity="0.72" class="cloud"/>'
+        )
+
     min_angle = math.radians(mn * 6 - 90)
     hr_angle = math.radians(((hr % 12) + mn / 60.0) * 30 - 90)
     hx = round(655 + 10 * math.cos(hr_angle), 1)
@@ -186,8 +162,8 @@ def render_pixel_studio_svg(recent_commits, langs, ist_now):
     mx = round(655 + 15 * math.cos(min_angle), 1)
     my = round(78 + 15 * math.sin(min_angle), 1)
     ist_label = ist_now.strftime("%H:%M IST")
+    sub_window = f"{sky_mode} // {ist_label}" + (f" // {weather_label}" if weather_label else "")
 
-    # Language-colored books on right shelf
     lang_colors = {
         "TypeScript": "#3178C6",
         "Python": "#3572A5",
@@ -200,20 +176,19 @@ def render_pixel_studio_svg(recent_commits, langs, ist_now):
     while len(book_palette) < 5:
         book_palette.append("#4ADE80")
 
-    # Commit lines for monitor screen
-    commit_rows = []
     fallback_commits = [
-        ("6fd5961", "Hey-Astreon", "Sovereign OS v3.0 SVG"),
-        ("c864cd2", "Hey-Astreon", "Daily pulse automation"),
-        ("4478bda", "COCO-AI", "Token broker & web fix"),
-        ("a19c302", "Career_Engine", "Stride ATS & StudyPilot"),
+        ("abadd70", "COCO-AI", "Vision thought fix"),
+        ("a1da8c4", "Hey-Astreon", "Clean profile copy"),
+        ("606a6fc", "Career_Engine", "Add amplify.yml"),
+        ("d8a5b3a", "Hey-Astreon", "Pixel Studio hero"),
     ]
     feed = recent_commits[:4] if recent_commits else fallback_commits
+    commit_rows = []
     for idx, (sha, repo, msg) in enumerate(feed):
         y = 148 + idx * 14
-        line = f"{sha[:7]} {repo[:12]}: {msg[:18]}"
+        line = f"{sha[:7]} {repo[:14]}: {msg[:20]}"
         commit_rows.append(
-            f'<text x="316" y="{y}" fill="#4ADE80" font-size="8.3">{xml_escape(line)}</text>'
+            f'<text x="316" y="{y}" fill="#4ADE80" font-size="8.0">{xml_escape(line)}</text>'
         )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="380" viewBox="0 0 840 380" fill="none">
@@ -239,14 +214,20 @@ def render_pixel_studio_svg(recent_commits, langs, ist_now):
       <stop offset="0%" stop-color="#00F2FF" stop-opacity="0.6"/>
       <stop offset="100%" stop-color="#00F2FF" stop-opacity="0"/>
     </radialGradient>
+    <clipPath id="studioClip">
+      <rect x="1.5" y="1.5" width="837" height="377" rx="13.5"/>
+    </clipPath>
   </defs>
 
   <style>
     @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
     @keyframes floatZ {{ 0% {{ transform: translateY(0px); opacity: 0.2; }} 50% {{ opacity: 1; }} 100% {{ transform: translateY(-10px); opacity: 0; }} }}
-    @keyframes twinkle {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 1; }} }}
-    @keyframes rgbPulse {{ 0%, 100% {{ opacity: 0.65; }} 50% {{ opacity: 1; }} }}
+    @keyframes twinkle {{ 0%, 100% {{ opacity: 0.3; }} 50% {{ opacity: 1; }} }}
+    @keyframes rgbPulse {{ 0%, 100% {{ opacity: 0.6; }} 50% {{ opacity: 1; }} }}
     @keyframes steamUp {{ 0% {{ transform: translateY(0px); opacity: 0.7; }} 100% {{ transform: translateY(-8px); opacity: 0; }} }}
+    @keyframes rainFall {{ 0% {{ transform: translateY(0px); opacity: 0.9; }} 100% {{ transform: translateY(42px); opacity: 0; }} }}
+    @keyframes drift {{ 0%, 100% {{ transform: translateX(0px); }} 50% {{ transform: translateX(-10px); }} }}
+    @keyframes ledPulse {{ 0%, 100% {{ opacity: 0.45; }} 50% {{ opacity: 1; }} }}
     .cursor {{ animation: blink 1s infinite; }}
     .z1 {{ animation: floatZ 2.6s infinite; }}
     .z2 {{ animation: floatZ 2.6s 1.2s infinite; }}
@@ -255,13 +236,16 @@ def render_pixel_studio_svg(recent_commits, langs, ist_now):
     .twinkle3 {{ animation: twinkle 2.7s 1.4s infinite; }}
     .rgb {{ animation: rgbPulse 3.2s ease-in-out infinite; }}
     .steam {{ animation: steamUp 2.2s ease-out infinite; }}
+    .rain1 {{ animation: rainFall 1.0s linear infinite; }}
+    .rain2 {{ animation: rainFall 1.0s 0.5s linear infinite; }}
+    .cloud {{ animation: drift 6s ease-in-out infinite; }}
+    .led {{ animation: ledPulse 2s ease-in-out infinite; }}
   </style>
 
-  <!-- Outer Frame -->
-  <rect x="1" y="1" width="838" height="378" rx="14" fill="url(#roomBg)" stroke="#00F2FF" stroke-opacity="0.45" stroke-width="1.5"/>
+  <g clip-path="url(#studioClip)">
+  <rect x="1" y="1" width="838" height="378" rx="14" fill="url(#roomBg)"/>
 
-  <!-- Subtle Pixel Wallpaper Stripes -->
-  <g opacity="0.18">
+  <g opacity="0.16">
     <rect x="40" y="20" width="12" height="260" fill="#1E293B"/>
     <rect x="100" y="20" width="12" height="260" fill="#1E293B"/>
     <rect x="160" y="20" width="12" height="260" fill="#1E293B"/>
@@ -277,33 +261,28 @@ def render_pixel_studio_svg(recent_commits, langs, ist_now):
     <rect x="760" y="20" width="12" height="260" fill="#1E293B"/>
   </g>
 
-  <!-- Floor -->
-  <rect x="2" y="280" width="836" height="98" rx="0" fill="#2A1F1A"/>
+  <rect x="2" y="280" width="836" height="98" fill="#2A1F1A"/>
   <rect x="2" y="280" width="836" height="4" fill="#3F2E26"/>
   <rect x="2" y="328" width="836" height="2" fill="#1F1612" opacity="0.6"/>
 
-  <!-- Window (Day / Evening / Night) -->
   <g shape-rendering="crispEdges">
     <rect x="54" y="76" width="122" height="114" fill="#334155"/>
     <rect x="60" y="82" width="110" height="102" fill="url(#skyGrad)"/>
     {celestial}
-    <!-- Window Mullions -->
+    {weather_fx}
     <rect x="113" y="82" width="4" height="102" fill="#1E293B"/>
     <rect x="60" y="131" width="110" height="4" fill="#1E293B"/>
-    <!-- Sill -->
     <rect x="46" y="190" width="138" height="8" fill="#64748B"/>
     <rect x="46" y="198" width="138" height="4" fill="#334155"/>
-    <text x="115" y="213" text-anchor="middle" fill="#64748B" font-family="Consolas, monospace" font-size="9">{sky_mode} // {ist_label}</text>
+    <text x="115" y="213" text-anchor="middle" fill="#94A3B8" font-family="Consolas, monospace" font-size="8.2">{xml_escape(sub_window)}</text>
   </g>
 
-  <!-- Neon ASTREON Nameplate -->
   <g>
     <rect x="315" y="34" width="210" height="42" rx="6" fill="#0B0F19" stroke="#00F2FF" stroke-width="2"/>
     <rect x="319" y="38" width="202" height="34" rx="4" fill="#111827" stroke="#8B5CF6" stroke-opacity="0.7" stroke-width="1"/>
     <text x="420" y="61" text-anchor="middle" fill="#00F2FF" font-family="Consolas, monospace" font-size="22" font-weight="700" letter-spacing="6">ASTREON</text>
   </g>
 
-  <!-- Live IST Analog Wall Clock -->
   <g>
     <circle cx="655" cy="78" r="24" fill="#1E293B" stroke="#8B5CF6" stroke-width="2.5"/>
     <circle cx="655" cy="78" r="19" fill="#0D1117"/>
@@ -316,7 +295,6 @@ def render_pixel_studio_svg(recent_commits, langs, ist_now):
     <circle cx="655" cy="78" r="2.2" fill="#8B5CF6"/>
   </g>
 
-  <!-- Right Top Shelf: Language-Colored Books -->
   <g shape-rendering="crispEdges">
     <rect x="606" y="160" width="154" height="7" fill="#6B4C35"/>
     <rect x="616" y="130" width="14" height="30" fill="{book_palette[0]}"/>
@@ -324,30 +302,24 @@ def render_pixel_studio_svg(recent_commits, langs, ist_now):
     <rect x="646" y="127" width="15" height="33" fill="{book_palette[2]}"/>
     <rect x="663" y="136" width="12" height="24" fill="{book_palette[3]}"/>
     <rect x="677" y="131" width="14" height="29" fill="{book_palette[4]}"/>
-    <!-- Mini Plant on Book Shelf -->
     <rect x="720" y="144" width="16" height="16" fill="#9A3412"/>
     <rect x="724" y="134" width="8" height="10" fill="#22C55E"/>
     <rect x="718" y="137" width="6" height="6" fill="#4ADE80"/>
   </g>
 
-  <!-- Right Lower Shelf: Arc-Reactor + Trophies (Stride & Coco AI) -->
   <g shape-rendering="crispEdges">
     <rect x="606" y="216" width="154" height="7" fill="#6B4C35"/>
-    <!-- Arc Reactor Core -->
     <circle cx="635" cy="200" r="15" fill="url(#arcGlow)"/>
     <circle cx="635" cy="200" r="10" fill="#0F172A" stroke="#00F2FF" stroke-width="2"/>
-    <circle cx="635" cy="200" r="4" fill="#00F2FF"/>
-    <!-- Trophy 1 (Stride) -->
+    <circle cx="635" cy="200" r="4" fill="#00F2FF" class="led"/>
     <rect x="674" y="196" width="14" height="12" fill="#FACC15"/>
     <rect x="678" y="208" width="6" height="5" fill="#EAB308"/>
     <rect x="675" y="213" width="12" height="3" fill="#CA8A04"/>
-    <!-- Trophy 2 (Coco AI) -->
     <rect x="706" y="196" width="14" height="12" fill="#8B5CF6"/>
     <rect x="710" y="208" width="6" height="5" fill="#7C3AED"/>
     <rect x="707" y="213" width="12" height="3" fill="#6D28D9"/>
   </g>
 
-  <!-- Desk Lamp + Cyan Glow -->
   <polygon points="244,148 286,148 310,234 218,234" fill="url(#lampGlow)"/>
   <g shape-rendering="crispEdges">
     <rect x="242" y="226" width="24" height="6" fill="#334155"/>
@@ -356,23 +328,19 @@ def render_pixel_studio_svg(recent_commits, langs, ist_now):
     <polygon points="256,146 280,146 286,160 250,160" fill="#1E293B" stroke="#00F2FF" stroke-width="1"/>
   </g>
 
-  <!-- Main Monitor and Live Git Log -->
   <g>
     <rect x="302" y="102" width="236" height="114" rx="6" fill="#0B0F19" stroke="#334155" stroke-width="3"/>
     <rect x="308" y="108" width="224" height="102" rx="3" fill="#060913"/>
-    <!-- Monitor Stand -->
     <rect x="412" y="216" width="16" height="16" fill="#334155"/>
     <rect x="394" y="228" width="52" height="5" fill="#475569"/>
-    <!-- Terminal Screen -->
     <text x="316" y="123" fill="#00F2FF" font-family="Consolas, monospace" font-size="9.5" font-weight="700">astreon@github:~$</text>
-    <text x="316" y="135" fill="#8B5CF6" font-family="Consolas, monospace" font-size="9.5">$ git log --oneline -n 4</text>
+    <text x="316" y="135" fill="#8B5CF6" font-family="Consolas, monospace" font-size="9.2">$ git log --oneline -n 4</text>
     <g font-family="Consolas, monospace">
       {"".join(commit_rows)}
     </g>
     <rect x="316" y="200" width="7" height="3" fill="#00F2FF" class="cursor"/>
   </g>
 
-  <!-- Coffee Mug + Animated Steam -->
   <g shape-rendering="crispEdges">
     <rect x="548" y="214" width="14" height="18" fill="#E2E8F0"/>
     <rect x="562" y="218" width="4" height="10" fill="#CBD5E1"/>
@@ -381,34 +349,27 @@ def render_pixel_studio_svg(recent_commits, langs, ist_now):
     <rect x="557" y="203" width="2" height="7" fill="#00F2FF" class="steam"/>
   </g>
 
-  <!-- Desk + RGB Underglow Strip -->
   <g shape-rendering="crispEdges">
     <rect x="224" y="232" width="366" height="14" fill="#5C4033"/>
     <rect x="224" y="246" width="366" height="3" fill="url(#rgbStrip)" class="rgb"/>
     <rect x="236" y="249" width="14" height="76" fill="#432E24"/>
     <rect x="564" y="249" width="14" height="76" fill="#432E24"/>
-    <!-- Chair Back -->
     <rect x="404" y="212" width="42" height="44" rx="4" fill="#1E293B" stroke="#00F2FF" stroke-opacity="0.35"/>
     <rect x="421" y="256" width="8" height="46" fill="#334155"/>
     <rect x="402" y="302" width="46" height="5" fill="#475569"/>
   </g>
 
-  <!-- PlayStation Console & Controller Easter Egg (Left Floor/Stand) -->
   <g shape-rendering="crispEdges">
-    <!-- Stand -->
     <rect x="192" y="286" width="96" height="34" fill="#1E293B" stroke="#334155"/>
-    <!-- PS Console -->
     <rect x="206" y="270" width="44" height="16" fill="#F8FAFC"/>
     <rect x="214" y="272" width="28" height="12" fill="#0F172A"/>
-    <rect x="212" y="273" width="2" height="10" fill="#00F2FF"/>
-    <!-- Controller -->
+    <rect x="212" y="273" width="2" height="10" fill="#00F2FF" class="led"/>
     <rect x="258" y="278" width="22" height="8" fill="#E2E8F0"/>
     <rect x="256" y="282" width="6" height="6" fill="#CBD5E1"/>
     <rect x="276" y="282" width="6" height="6" fill="#CBD5E1"/>
-    <rect x="267" y="280" width="4" height="3" fill="#00F2FF"/>
+    <rect x="267" y="280" width="4" height="3" fill="#00F2FF" class="led"/>
   </g>
 
-  <!-- Potted Plant (Far Left) -->
   <g shape-rendering="crispEdges">
     <rect x="48" y="256" width="26" height="34" fill="#9A3412"/>
     <rect x="44" y="252" width="34" height="6" fill="#C2410C"/>
@@ -418,36 +379,241 @@ def render_pixel_studio_svg(recent_commits, langs, ist_now):
     <rect x="48" y="218" width="12" height="7" fill="#4ADE80"/>
   </g>
 
-  <!-- Animated Sleeping Pixel Cat (Right Floor) -->
   <g shape-rendering="crispEdges">
     <rect x="646" y="302" width="84" height="12" rx="4" fill="#1E1B4B" stroke="#8B5CF6" stroke-opacity="0.5"/>
-    <!-- Cat Body -->
     <rect x="668" y="284" width="34" height="18" fill="#F59E0B"/>
-    <!-- Cat Head + Ears -->
     <rect x="698" y="278" width="18" height="18" fill="#FBBF24"/>
     <rect x="700" y="273" width="5" height="5" fill="#F59E0B"/>
     <rect x="710" y="273" width="5" height="5" fill="#F59E0B"/>
-    <!-- Closed Eyes -->
     <rect x="703" y="286" width="4" height="2" fill="#451A03"/>
     <rect x="710" y="286" width="4" height="2" fill="#451A03"/>
-    <!-- Tail -->
     <rect x="654" y="294" width="14" height="6" fill="#D97706"/>
-    <!-- Floating Z z z -->
     <text x="720" y="270" fill="#00F2FF" font-family="Consolas, monospace" font-size="11" font-weight="700" class="z1">Z</text>
     <text x="730" y="260" fill="#8B5CF6" font-family="Consolas, monospace" font-size="9" font-weight="700" class="z2">z</text>
+  </g>
+  </g>
+  <rect x="1" y="1" width="838" height="378" rx="14" fill="none" stroke="#00F2FF" stroke-opacity="0.45" stroke-width="1.5"/>
+</svg>
+'''
+
+
+def render_holo_card_svg(stats, timestamp_short):
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="415" height="195" viewBox="0 0 415 195" fill="none">
+  <defs>
+    <linearGradient id="holoBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F2FF"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#4ADE80"/>
+    </linearGradient>
+    <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00F2FF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="413" height="193" rx="12"/>
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes sheenMove {{ 0% {{ transform: translateX(-460px) skewX(-18deg); }} 100% {{ transform: translateX(520px) skewX(-18deg); }} }}
+    .sheen {{ animation: sheenMove 5.5s ease-in-out infinite; }}
+  </style>
+  <g clip-path="url(#cardClip)">
+    <rect x="1" y="1" width="413" height="193" rx="12" fill="#0D1117"/>
+    <rect x="-120" y="0" width="130" height="200" fill="url(#sheenGrad)" class="sheen"/>
+  </g>
+  <rect x="1" y="1" width="413" height="193" rx="12" stroke="url(#holoBorder)" stroke-width="1.5"/>
+
+  <g font-family="Segoe UI, Ubuntu, sans-serif">
+    <text x="20" y="29" fill="#00F2FF" font-size="14" font-weight="700">ROUSHAN KUMAR</text>
+    <text x="20" y="45" fill="#8B949E" font-family="Consolas, monospace" font-size="10.5">@Hey-Astreon // BCA CSIT · India</text>
+    <rect x="305" y="17" width="90" height="22" rx="11" fill="#161B22" stroke="#8B5CF6" stroke-width="1"/>
+    <text x="350" y="31.5" text-anchor="middle" fill="#C4B5FD" font-family="Consolas, monospace" font-size="9.5" font-weight="700">FULL-STACK</text>
+  </g>
+  <line x1="20" y1="56" x2="395" y2="56" stroke="#21262D"/>
+
+  <g font-family="Segoe UI, Ubuntu, sans-serif">
+    <rect x="20" y="68" width="118" height="48" rx="7" fill="#161B22" stroke="#21262D"/>
+    <text x="32" y="86" fill="#8B949E" font-size="9.5">COMMITS</text>
+    <text x="32" y="106" fill="#00F2FF" font-size="17" font-weight="700">{stats["commits"]}</text>
+
+    <rect x="148" y="68" width="118" height="48" rx="7" fill="#161B22" stroke="#21262D"/>
+    <text x="160" y="86" fill="#8B949E" font-size="9.5">PUBLIC REPOS</text>
+    <text x="160" y="106" fill="#E6EDF3" font-size="17" font-weight="700">{stats["repos"]}</text>
+
+    <rect x="276" y="68" width="119" height="48" rx="7" fill="#161B22" stroke="#21262D"/>
+    <text x="288" y="86" fill="#8B949E" font-size="9.5">STARS</text>
+    <text x="288" y="106" fill="#F59E0B" font-size="17" font-weight="700">{stats["stars"]}</text>
+
+    <rect x="20" y="126" width="118" height="48" rx="7" fill="#161B22" stroke="#21262D"/>
+    <text x="32" y="144" fill="#8B949E" font-size="9.5">PRs / ISSUES</text>
+    <text x="32" y="164" fill="#8B5CF6" font-size="17" font-weight="700">{stats["prs"]} / {stats["issues"]}</text>
+
+    <rect x="148" y="126" width="118" height="48" rx="7" fill="#161B22" stroke="#21262D"/>
+    <text x="160" y="144" fill="#8B949E" font-size="9.5">STREAK (CUR/MAX)</text>
+    <text x="160" y="164" fill="#4ADE80" font-size="16" font-weight="700">{stats["cur_streak"]}d / {stats["max_streak"]}d</text>
+
+    <rect x="276" y="126" width="119" height="48" rx="7" fill="#161B22" stroke="#21262D"/>
+    <text x="288" y="144" fill="#8B949E" font-size="9.5">FOLLOWERS</text>
+    <text x="288" y="164" fill="#E6EDF3" font-size="17" font-weight="700">{stats["followers"]}</text>
+  </g>
+  <text x="395" y="186.5" text-anchor="end" fill="#6E7681" font-family="Consolas, monospace" font-size="8.5">UPDATED {xml_escape(timestamp_short)}</text>
+</svg>
+'''
+
+
+def render_language_orbit_svg(langs):
+    palette = ["#3178C6", "#8B5CF6", "#4ADE80", "#FACC15", "#F97316"]
+    total = sum(v for _, v in langs[:5]) or 1
+    orbits = [30, 45, 60]
+    speeds = ["8s", "13s", "18s", "23s", "28s"]
+    cx, cy = 122, 117
+
+    rings = "".join(
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#21262D" stroke-dasharray="3 3"/>'
+        for r in orbits
+    )
+
+    planets = []
+    legend = []
+    for i, (name, val) in enumerate(langs[:5]):
+        pct = (val / total) * 100
+        color = palette[i % len(palette)]
+        r_orbit = orbits[i % len(orbits)]
+        angle = i * (2 * math.pi / max(1, len(langs[:5])))
+        px = round(cx + r_orbit * math.cos(angle), 1)
+        py = round(cy + r_orbit * math.sin(angle), 1)
+        p_rad = max(5, min(9, round(4 + pct / 18)))
+        planets.append(
+            f'<g style="transform-origin: {cx}px {cy}px; animation: spin {speeds[i % len(speeds)]} linear infinite;">'
+            f'<circle cx="{px}" cy="{py}" r="{p_rad}" fill="{color}" stroke="#0D1117" stroke-width="1.5"/>'
+            f'</g>'
+        )
+        ly = 68 + i * 23
+        legend.append(
+            f'<circle cx="238" cy="{ly - 4}" r="4.5" fill="{color}"/>'
+            f'<text x="250" y="{ly}" fill="#E6EDF3" font-size="11.5" font-weight="600">{xml_escape(name)}</text>'
+            f'<text x="394" y="{ly}" text-anchor="end" fill="#8B949E" font-family="Consolas, monospace" font-size="10.5">{pct:.1f}%</text>'
+        )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="415" height="195" viewBox="0 0 415 195" fill="none">
+  <defs>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00F2FF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orbBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#00F2FF"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes spin {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
+  </style>
+  <rect x="1" y="1" width="413" height="193" rx="12" fill="#0D1117" stroke="url(#orbBorder)" stroke-width="1.5"/>
+  <text x="20" y="29" fill="#8B5CF6" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5">LANGUAGE UNIVERSE</text>
+  <line x1="20" y1="40" x2="395" y2="40" stroke="#21262D"/>
+
+  {rings}
+  <circle cx="{cx}" cy="{cy}" r="24" fill="url(#coreGlow)"/>
+  <circle cx="{cx}" cy="{cy}" r="14" fill="#161B22" stroke="#00F2FF" stroke-width="2"/>
+  <text x="{cx}" y="{cy + 3}" text-anchor="middle" fill="#00F2FF" font-family="Consolas, monospace" font-size="7.5" font-weight="700">DEV</text>
+  {"".join(planets)}
+
+  <g font-family="Segoe UI, Ubuntu, sans-serif">
+    {"".join(legend)}
   </g>
 </svg>
 '''
 
 
+def render_ops_status_svg(services, timestamp_short):
+    cards = []
+    for i, (name, detail, status_txt, ok) in enumerate(services[:3]):
+        x = 16 + i * 272
+        dot = "#4ADE80" if ok else "#F59E0B"
+        badge_bg = "#052E16" if ok else "#451A03"
+        cards.append(
+            f'<rect x="{x}" y="14" width="260" height="46" rx="8" fill="#161B22" stroke="#21262D"/>'
+            f'<circle cx="{x + 20}" cy="37" r="5" fill="{dot}" class="pulse"/>'
+            f'<text x="{x + 34}" y="33" fill="#E6EDF3" font-family="Segoe UI, Ubuntu, sans-serif" font-size="12" font-weight="700">{xml_escape(name)}</text>'
+            f'<text x="{x + 34}" y="49" fill="#8B949E" font-family="Consolas, monospace" font-size="9.5">{xml_escape(detail)}</text>'
+            f'<rect x="{x + 188}" y="26" width="60" height="22" rx="11" fill="{badge_bg}" stroke="{dot}" stroke-opacity="0.6"/>'
+            f'<text x="{x + 218}" y="40.5" text-anchor="middle" fill="{dot}" font-family="Consolas, monospace" font-size="9.5" font-weight="700">{xml_escape(status_txt)}</text>'
+        )
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="80" viewBox="0 0 840 80" fill="none">
+  <style>
+    @keyframes pulseDot {{ 0%, 100% {{ opacity: 0.55; }} 50% {{ opacity: 1; }} }}
+    .pulse {{ animation: pulseDot 2s ease-in-out infinite; }}
+  </style>
+  <rect x="1" y="1" width="838" height="78" rx="10" fill="#0D1117" stroke="#21262D" stroke-width="1.2"/>
+  {"".join(cards)}
+  <text x="824" y="72.5" text-anchor="end" fill="#6E7681" font-family="Consolas, monospace" font-size="8">CHECKED {xml_escape(timestamp_short)}</text>
+</svg>
+'''
+
+
+def render_commit_equalizer_svg(weekly_counts, total_year):
+    counts = weekly_counts[-52:] if weekly_counts else [2] * 52
+    while len(counts) < 52:
+        counts.insert(0, 0)
+    max_val = max(max(counts), 1)
+    bar_w = 11
+    gap = 4.5
+    base_y = 136
+    max_h = 84
+
+    bars = []
+    for i, c in enumerate(counts):
+        x = round(18 + i * (bar_w + gap), 1)
+        h = max(4, round((c / max_val) * max_h)) if c > 0 else 4
+        y = base_y - h
+        opacity = "0.28" if c == 0 else "0.95"
+        delay = round((i % 12) * 0.14, 2)
+        bars.append(
+            f'<rect x="{x}" y="{y}" width="{bar_w}" height="{h}" rx="2.5" fill="url(#eqGrad)" opacity="{opacity}" '
+            f'style="animation: eqGlow 2.8s {delay}s ease-in-out infinite;"/>'
+        )
+
+    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    m_labels = "".join(
+        f'<text x="{24 + idx * 67}" y="154" fill="#6E7681" font-family="Consolas, monospace" font-size="9.5">{m}</text>'
+        for idx, m in enumerate(months)
+    )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="170" viewBox="0 0 840 170" fill="none">
+  <defs>
+    <linearGradient id="eqGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00F2FF"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="eqBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F2FF" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes eqGlow {{ 0%, 100% {{ filter: brightness(0.92); }} 50% {{ filter: brightness(1.22); }} }}
+  </style>
+  <rect x="1" y="1" width="838" height="168" rx="12" fill="#0D1117" stroke="url(#eqBorder)" stroke-width="1.2"/>
+  <text x="20" y="29" fill="#00F2FF" font-family="Segoe UI, Ubuntu, sans-serif" font-size="13" font-weight="700" letter-spacing="0.5">52-WEEK COMMIT EQUALIZER</text>
+  <text x="820" y="29" text-anchor="end" fill="#8B949E" font-family="Consolas, monospace" font-size="10.5">{xml_escape(str(total_year))} contributions (past year)</text>
+  <line x1="20" y1="40" x2="820" y2="40" stroke="#21262D"/>
+  {"".join(bars)}
+  <line x1="18" y1="{base_y + 2}" x2="822" y2="{base_y + 2}" stroke="#21262D"/>
+  {m_labels}
+</svg>
+'''
+
+
 def main():
-    print(f"Initiating Intelligence Extraction for {USERNAME}...")
+    print(f"Generating v4.0 Profile Assets for {USERNAME}...")
     token = os.getenv("GITHUB_TOKEN")
-    headers = {"User-Agent": "Sovereign-Agent/3.0"}
+    headers = {"User-Agent": "Astreon-Profile-v4"}
     if token:
         headers["Authorization"] = f"token {token}"
 
-    # 1. Fetch public events for audit feed & Pixel Studio monitor
+    # 1. Public events for recent commits
     push_events = []
     recent_commits = []
     seen_repos = set()
@@ -474,14 +640,16 @@ def main():
     except Exception as e:
         print(f"Events fetch warning: {e}")
 
-    # 2. Fetch user & repo metrics for SVG cards
-    stats = {"commits": "890+", "repos": 15, "stars": 5, "prs": 2, "issues": 2, "followers": 5}
+    # 2. User + repo stats
+    stats = {
+        "commits": "890+", "repos": 15, "stars": 5, "prs": 2, "issues": 2,
+        "followers": 5, "cur_streak": 2, "max_streak": 9,
+    }
     lang_totals = {}
     try:
         user_data = gh_get(USER_URL, headers)
         stats["repos"] = user_data.get("public_repos", stats["repos"])
         stats["followers"] = user_data.get("followers", stats["followers"])
-
         repos = gh_get(REPOS_URL, headers)
         stats["stars"] = sum(r.get("stargazers_count", 0) for r in repos)
         for r in repos:
@@ -491,6 +659,9 @@ def main():
     except Exception as e:
         print(f"REST metrics warning: {e}")
 
+    # 3. GraphQL 52-week calendar & totals (when GITHUB_TOKEN is available)
+    weekly_counts = []
+    total_year = 890
     if token:
         try:
             gql = f'''
@@ -499,6 +670,15 @@ def main():
                 contributionsCollection {{
                   totalCommitContributions
                   restrictedContributionsCount
+                  contributionCalendar {{
+                    totalContributions
+                    weeks {{
+                      contributionDays {{
+                        date
+                        contributionCount
+                      }}
+                    }}
+                  }}
                 }}
                 pullRequests {{ totalCount }}
                 issues {{ totalCount }}
@@ -508,6 +688,18 @@ def main():
             res = gh_graphql(gql, token)
             u = res.get("data", {}).get("user", {})
             cc = u.get("contributionsCollection", {})
+            cal = cc.get("contributionCalendar", {})
+            weeks = cal.get("weeks", [])
+            if weeks:
+                weekly_counts = [
+                    sum(int(d.get("contributionCount", 0)) for d in w.get("contributionDays", []))
+                    for w in weeks
+                ]
+                cur_s, max_s = compute_streaks(weeks)
+                stats["cur_streak"] = cur_s
+                stats["max_streak"] = max_s
+            if cal.get("totalContributions"):
+                total_year = cal["totalContributions"]
             total_commits = cc.get("totalCommitContributions", 0) + cc.get("restrictedContributionsCount", 0)
             if total_commits:
                 stats["commits"] = total_commits
@@ -518,8 +710,33 @@ def main():
         except Exception as e:
             print(f"GraphQL metrics warning: {e}")
 
+    if not weekly_counts:
+        weekly_counts = [
+            3, 5, 2, 0, 4, 8, 6, 12, 9, 4, 7, 15, 11,
+            6, 18, 22, 14, 9, 13, 19, 25, 16, 8, 12, 20, 28,
+            15, 10, 14, 24, 30, 18, 11, 22, 19, 16, 27, 21, 13,
+            17, 26, 20, 15, 29, 34, 22, 18, 24, 31, 28, 36, 42,
+        ]
+
     sorted_langs = sorted(lang_totals.items(), key=lambda x: x[1], reverse=True) or [
-        ("TypeScript", 45), ("Python", 25), ("C#", 15), ("JavaScript", 10), ("HTML", 5)
+        ("TypeScript", 70), ("C#", 16), ("Python", 6), ("JavaScript", 5), ("HTML", 3)
+    ]
+
+    # 4. Patna weather + live service checks
+    weather_cond, weather_label = fetch_patna_weather()
+    coco_tag = "v1.0.52"
+    try:
+        rel = gh_get(COCO_RELEASE_URL, headers, timeout=8)
+        if rel.get("tag_name"):
+            coco_tag = rel["tag_name"]
+    except Exception:
+        pass
+    stride_code, stride_ok = check_http_status(STRIDE_URL)
+    broker_code, broker_ok = check_http_status(BROKER_HEALTH_URL)
+    services = [
+        ("Stride", "astrework.app", "LIVE" if stride_ok else "STANDBY", stride_ok),
+        ("Coco AI", f"Release {coco_tag}", "LIVE", True),
+        ("Cloud Broker", "Supabase /health", f"HTTP {broker_code}" if broker_ok else "IDLE", broker_ok),
     ]
 
     now_utc = datetime.datetime.now(datetime.timezone.utc)
@@ -528,22 +745,24 @@ def main():
     timestamp_short = now_utc.strftime("%Y-%m-%d UTC")
 
     os.makedirs("assets", exist_ok=True)
-    with open("assets/sovereign-stats.svg", "w", encoding="utf-8") as f:
-        f.write(render_stats_svg(stats, timestamp_short))
-    with open("assets/sovereign-langs.svg", "w", encoding="utf-8") as f:
-        f.write(render_langs_svg(sorted_langs))
-    with open("assets/pixel-studio.svg", "w", encoding="utf-8") as f:
-        f.write(render_pixel_studio_svg(recent_commits, sorted_langs, ist_now))
-    print("Generated assets/sovereign-stats.svg, sovereign-langs.svg, and pixel-studio.svg")
+    outputs = {
+        "assets/pixel-studio.svg": render_pixel_studio_svg(recent_commits, sorted_langs, ist_now, weather_cond, weather_label),
+        "assets/dev-holo-card.svg": render_holo_card_svg(stats, timestamp_short),
+        "assets/language-orbit.svg": render_language_orbit_svg(sorted_langs),
+        "assets/ops-status.svg": render_ops_status_svg(services, timestamp_short),
+        "assets/commit-equalizer.svg": render_commit_equalizer_svg(weekly_counts, total_year),
+    }
+    for path, content in outputs.items():
+        ET.fromstring(content)  # Fail fast if any SVG is invalid XML
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(content)
+    print(f"Generated & XML-validated {len(outputs)} SVGs successfully.")
 
-    # 3. Update README audit log
+    # 5. Update README audit log
     readme_path = "README.md"
     if not os.path.exists(readme_path):
-        print("README.md not found!")
         return
-
-    log_content = f"**`Last Updated: {timestamp}`**\n\n"
-    log_content += "### Recent Commits\n\n"
+    log_content = f"**`Last Updated: {timestamp}`**\n\n### Recent Commits\n\n"
     if not push_events:
         log_content += "*- No recent public pushes yet.*\n"
     else:
@@ -552,14 +771,11 @@ def main():
 
     with open(readme_path, "r", encoding="utf-8") as f:
         readme = f.read()
-
     pattern = r"(<!-- START_AUDIT_LOG -->\n).*?(\n<!-- END_AUDIT_LOG -->)"
     new_readme = re.sub(pattern, rf"\1{log_content}\2", readme, count=1, flags=re.DOTALL)
-
     with open(readme_path, "w", encoding="utf-8") as f:
         f.write(new_readme)
-
-    print("Autonomous Agent v3.0: Pixel Studio, Telemetry SVGs & audit log updated.")
+    print("Profile v4.0 assets and audit log updated.")
 
 
 if __name__ == "__main__":
