@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="415" height="220" viewBox="0 0 415 220" fill="none">
+  <defs>
+    
+    
+    <radialGradient id="glow_astra" cx="80%" cy="15%" r="65%">
+      <stop offset="0%" stop-color="#4ADE80" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    @keyframes scan { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(31px); } }
+    @keyframes wave { 0%, 100% { transform: scaleY(0.55); opacity: 0.78; } 50% { transform: scaleY(1.0); opacity: 1; } }
+    @keyframes radarSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes cipher { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.92; } }
+    @keyframes pulseDot { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+    .scan { animation: scan 2.8s ease-in-out infinite; }
+    .pulseDot { animation: pulseDot 2s ease-in-out infinite; }
+  </style>
+
+  <rect x="1" y="1" width="413" height="218" rx="12" fill="#0D1117"/>
+  <rect x="1" y="1" width="413" height="218" rx="12" fill="url(#glow_astra)" stroke="#4ADE80" stroke-opacity="0.55" stroke-width="1.2"/>
+
+  <rect x="18" y="15" width="68" height="19" rx="9.5" fill="#161B22" stroke="#4ADE80" stroke-opacity="0.65" stroke-width="0.9"/>
+  <text x="52.0" y="27.5" text-anchor="middle" fill="#4ADE80" font-family="Consolas, monospace" font-size="8.3" font-weight="700">● ACTIVE</text>
+  <circle cx="96" cy="24.5" r="3" fill="#4ADE80"/>
+  <text x="104" y="27.5" fill="#8B949E" font-family="Consolas, monospace" font-size="8.8">JavaScript</text>
+
+  <rect x="341" y="15" width="56" height="19" rx="9.5" fill="#161B22" stroke="#4ADE80" stroke-opacity="0.6" stroke-width="0.9"/>
+  <circle cx="351" cy="24.5" r="2.8" fill="#4ADE80" class="pulseDot"/>
+  <text x="359" y="27.5" fill="#4ADE80" font-family="Consolas, monospace" font-size="8.2" font-weight="700">LIVE</text>
+
+  <line x1="18" y1="45" x2="397" y2="45" stroke="#21262D"/>
+
+  <g font-family="Segoe UI, Ubuntu, sans-serif">
+    <text x="18" y="72" fill="#E6EDF3" font-size="16.5" font-weight="700">Astra Vision</text>
+    <text x="18" y="88" fill="#4ADE80" font-family="Consolas, monospace" font-size="9.5">Visual Perception · JS</text>
+    <text x="18" y="108" fill="#9CA3AF" font-size="10.6">Screen analysis, visual perception</text>
+    <text x="18" y="123" fill="#9CA3AF" font-size="10.6">&amp; real-time processing engine.</text>
+  </g>
+  <rect x="18" y="135" width="49" height="19" rx="4.5" fill="#161B22" stroke="#30363D" stroke-width="0.9"/><text x="42.5" y="147.5" text-anchor="middle" fill="#C9D1D9" font-family="Consolas, monospace" font-size="8.6">Vision</text><rect x="73" y="135" width="60" height="19" rx="4.5" fill="#161B22" stroke="#30363D" stroke-width="0.9"/><text x="103.0" y="147.5" text-anchor="middle" fill="#C9D1D9" font-family="Consolas, monospace" font-size="8.6">Realtime</text><rect x="139" y="135" width="38" height="19" rx="4.5" fill="#161B22" stroke="#30363D" stroke-width="0.9"/><text x="158.0" y="147.5" text-anchor="middle" fill="#C9D1D9" font-family="Consolas, monospace" font-size="8.6">Web</text>
+
+  <rect x="266" y="58" width="131" height="96" rx="9" fill="#111827" stroke="#4ADE80" stroke-opacity="0.32"/><path d="M 278 72 L 278 66 L 284 66 M 379 66 L 385 66 L 385 72 M 278 136 L 278 142 L 284 142 M 379 142 L 385 142 L 385 136" stroke="#4ADE80" stroke-width="1.3" fill="none" opacity="0.7"/><circle cx="331.5" cy="102" r="24" fill="none" stroke="#4ADE80" stroke-opacity="0.28" stroke-dasharray="3 3"/><circle cx="331.5" cy="102" r="14" fill="none" stroke="#4ADE80" stroke-opacity="0.45"/><g style="transform-origin: 331.5px 102px; animation: radarSpin 6s linear infinite;"><line x1="331.5" y1="102" x2="331.5" y2="76" stroke="#4ADE80" stroke-width="1.8" stroke-linecap="round"/><path d="M 331.5 102 L 331.5 78 A 24 24 0 0 1 350 87 Z" fill="#4ADE80" fill-opacity="0.20"/></g><line x1="302" y1="102" x2="361" y2="102" stroke="#4ADE80" stroke-opacity="0.28" stroke-width="1"/><line x1="331.5" y1="73" x2="331.5" y2="131" stroke="#4ADE80" stroke-opacity="0.28" stroke-width="1"/><circle cx="331.5" cy="102" r="2.8" fill="#4ADE80"/><text x="331.5" y="144" text-anchor="middle" fill="#4ADE80" font-family="Consolas, monospace" font-size="7.2" opacity="0.9">VISION LOCK</text>
+
+  <line x1="18" y1="168" x2="397" y2="168" stroke="#21262D"/>
+  <text x="18" y="180" fill="#6E7681" font-family="Consolas, monospace" font-size="7.5" letter-spacing="0.4">8W MOMENTUM</text>
+  <rect x="18" y="202" width="6.5" height="3" rx="1.5" fill="#4ADE80" opacity="0.24"/><rect x="28" y="202" width="6.5" height="3" rx="1.5" fill="#4ADE80" opacity="0.24"/><rect x="38" y="185" width="6.5" height="20" rx="1.5" fill="#4ADE80" opacity="0.95"/><rect x="48" y="202" width="6.5" height="3" rx="1.5" fill="#4ADE80" opacity="0.24"/><rect x="58" y="202" width="6.5" height="3" rx="1.5" fill="#4ADE80" opacity="0.24"/><rect x="68" y="202" width="6.5" height="3" rx="1.5" fill="#4ADE80" opacity="0.24"/><rect x="78" y="202" width="6.5" height="3" rx="1.5" fill="#4ADE80" opacity="0.24"/><rect x="88" y="202" width="6.5" height="3" rx="1.5" fill="#4ADE80" opacity="0.24"/>
+  <text x="397" y="198" text-anchor="end" fill="#8B949E" font-family="Consolas, monospace" font-size="9.2">&#9733; 1 &#183; 0 forks &#183; 36d ago</text>
+</svg>

@@ -1,8 +1,13 @@
-name: Profile v4 Auto-Refresh
+name: Profile v5 Auto-Refresh
 
 on:
   schedule:
-    - cron: '15 */6 * * *' # Refreshes Pixel Studio, weather, stats, orbit & equalizer every 6h
+    - cron: '15 */6 * * *' # Refreshes Pixel Studio, weather, stats, orbit, project cards & equalizer every 6h
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'assets/**'
+      - 'profile-3d-contrib/**'
   workflow_dispatch:
 
 jobs:
@@ -19,7 +24,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Generate v4.0 Self-Hosted SVG Suite
+      - name: Generate v5.0 Self-Hosted SVG Suite
         run: python scripts/autonomous_audit.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -29,11 +34,11 @@ jobs:
           git config --local user.name "Hey-Astreon"
           git config --local user.email "playboxstation460@gmail.com"
 
-          git add README.md assets/pixel-studio.svg assets/dev-holo-card.svg assets/language-orbit.svg assets/ops-status.svg assets/commit-equalizer.svg assets/terminal-resume.svg assets/architecture-map.svg
-          git diff --staged --quiet || git commit -m "chore(profile): refresh v4.0 SVGs and live stats [skip ci]"
+          git add README.md assets/pixel-studio.svg assets/dev-holo-card.svg assets/language-orbit.svg assets/ops-status.svg assets/commit-equalizer.svg assets/terminal-resume.svg assets/architecture-map.svg assets/proj-*.svg assets/btn-*.svg
+          git diff --staged --quiet || git commit -m "chore(profile): refresh v5.0 SVGs and live stats [skip ci]"
 
           HOUR=$(date -u +%H)
-          if [ "$HOUR" -lt 6 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || { [ "${{ github.event_name }}" = "schedule" ] && [ "$HOUR" -lt 6 ]; }; then
             COUNT=$((RANDOM % 5 + 1))
             for i in $(seq 1 $COUNT); do
               echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) pulse-$i-$RANDOM" > assets/.heartbeat

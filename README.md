@@ -15,7 +15,7 @@
 
 <!-- SOCIAL LINKS (Balanced Single Row) -->
 <a href="https://www.astreon.me/"><img src="https://img.shields.io/badge/Portfolio-astreon.me-0D1117?style=flat-square&logo=vercel&logoColor=00F2FF" height="23" alt="Portfolio" /></a>&nbsp;
-<a href="https://www.linkedin.com/in/roushan-kumar-ab4b19250/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0D1117?style=flat-square&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzAwRjJGRiI+PHBhdGggZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYTIuMDYyIDIuMDYyIDAgMDEtMi4wNjMtMi4wNjUgMi4wNjQgMi4wNjQgMCAxMTIuMDYzIDIuMDY1em0xLjc4MiAxMy4wMTlIMy41NTVWOWgzLjU2NHYxMS40NTJ6TTIyLjIyNSAwSDEuNzcxQy43OTIgMCAwIC43NzQgMCAxLjcyOXYyMC41NDJDMCAyMy4yMjcuNzkyIDI0IDEuNzcxIDI0aDIwLjQ1MUMyMy4yIDI0IDI0IDIzLjIyNyAyNCAyMi4yNzFWMS43MjlDMjQgLjc3NCAyMy4yIDAgMjIuMjIyIDBoLjAwM3oiLz48L3N2Zz4%3D" height="23" alt="LinkedIn" /></a>&nbsp;
+<a href="https://www.linkedin.com/in/astreon4547/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0D1117?style=flat-square&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzAwRjJGRiI+PHBhdGggZD0iTTIwLjQ0NyAyMC40NTJoLTMuNTU0di01LjU2OWMwLTEuMzI4LS4wMjctMy4wMzctMS44NTItMy4wMzctMS44NTMgMC0yLjEzNiAxLjQ0NS0yLjEzNiAyLjkzOXY1LjY2N0g5LjM1MVY5aDMuNDE0djEuNTYxaC4wNDZjLjQ3Ny0uOSAxLjYzNy0xLjg1IDMuMzctMS44NSAzLjYwMSAwIDQuMjY3IDIuMzcgNC4yNjcgNS40NTV2Ni4yODZ6TTUuMzM3IDcuNDMzYTIuMDYyIDIuMDYyIDAgMDEtMi4wNjMtMi4wNjUgMi4wNjQgMi4wNjQgMCAxMTIuMDYzIDIuMDY1em0xLjc4MiAxMy4wMTlIMy41NTVWOWgzLjU2NHYxMS40NTJ6TTIyLjIyNSAwSDEuNzcxQy43OTIgMCAwIC43NzQgMCAxLjcyOXYyMC41NDJDMCAyMy4yMjcuNzkyIDI0IDEuNzcxIDI0aDIwLjQ1MUMyMy4yIDI0IDI0IDIzLjIyNyAyNCAyMi4yNzFWMS43MjlDMjQgLjc3NCAyMy4yIDAgMjIuMjIyIDBoLjAwM3oiLz48L3N2Zz4%3D" height="23" alt="LinkedIn" /></a>&nbsp;
 <a href="mailto:roushanraut404@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-0D1117?style=flat-square&logo=gmail&logoColor=00F2FF" height="23" alt="Email" /></a>&nbsp;
 <a href="https://www.instagram.com/its_astreon"><img src="https://img.shields.io/badge/Instagram-@its__astreon-0D1117?style=flat-square&logo=instagram&logoColor=00F2FF" height="23" alt="Instagram" /></a>&nbsp;
 <a href="https://discord.com/users/its_astreon"><img src="https://img.shields.io/badge/Discord-its__astreon-0D1117?style=flat-square&logo=discord&logoColor=00F2FF" height="23" alt="Discord" /></a>
@@ -72,32 +72,15 @@ npx hey-astreon
 
 ### Featured Projects
 
-<table width="100%">
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/Hey-Astreon/Career_Engine">🚀 Stride (Career OS)</a></h3>
-      <p><b>Stack:</b> <code>Next.js 16</code> <code>Prisma 7</code> <code>Turso</code> &nbsp;|&nbsp; <img src="https://img.shields.io/badge/FLAGSHIP-00F2FF?style=flat-square&labelColor=0D1117" alt="Flagship" /></p>
-      <p>Zero-paywall Career OS with 2-stage ATS scoring, canonical A4 resume tailoring, multi-provider job discovery, and StridePilot autofill.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/Hey-Astreon/COCO-AI">🧠 Coco AI (Desktop Copilot)</a></h3>
-      <p><b>Stack:</b> <code>Electron</code> <code>Deepgram</code> <code>Gemini</code> &nbsp;|&nbsp; <img src="https://img.shields.io/badge/DESKTOP_AI-8B5CF6?style=flat-square&labelColor=0D1117" alt="Desktop AI" /></p>
-      <p>Win32 stealth interview &amp; assessment copilot with live STT, multi-tier AI failover, Supabase token broker, and auto-updater.</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/Hey-Astreon/Astra-Vision">🔭 Astra Vision</a></h3>
-      <p><b>Stack:</b> <code>JS</code> <code>Computer Vision</code> &nbsp;|&nbsp; <img src="https://img.shields.io/badge/PUBLIC-4ADE80?style=flat-square&labelColor=0D1117" alt="Public" /></p>
-      <p>Visual perception, screen analysis, and real-time processing engine.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/Hey-Astreon/Zero-Knowledge-Password-Manager">🔐 ZK Password Vault</a></h3>
-      <p><b>Stack:</b> <code>Crypto</code> <code>Zero-Knowledge</code> &nbsp;|&nbsp; <img src="https://img.shields.io/badge/SECURITY-EF4444?style=flat-square&labelColor=0D1117" alt="Security" /></p>
-      <p>Client-side zero-knowledge cryptographic credential manager with local encryption guarantees.</p>
-    </td>
-  </tr>
-</table>
+<div align="center">
+<a href="https://github.com/Hey-Astreon/Career_Engine"><img src="./assets/proj-stride.svg" alt="Stride - Career OS" width="49%" /></a>&nbsp;<a href="https://github.com/Hey-Astreon/COCO-AI"><img src="./assets/proj-coco.svg" alt="Coco AI - Desktop Copilot" width="49%" /></a>
+<br/>
+<a href="https://github.com/Hey-Astreon/Career_Engine"><img src="./assets/btn-stride-1.svg" alt="Stride Source Repo" width="24%" /></a>&nbsp;<a href="https://github.com/Hey-Astreon/Career_Engine#readme"><img src="./assets/btn-stride-2.svg" alt="Stride Architecture" width="24%" /></a>&nbsp;<a href="https://github.com/Hey-Astreon/COCO-AI/releases/latest"><img src="./assets/btn-coco-1.svg" alt="Coco AI Latest Release" width="24%" /></a>&nbsp;<a href="https://github.com/Hey-Astreon/COCO-AI#readme"><img src="./assets/btn-coco-2.svg" alt="Coco AI Source and Docs" width="24%" /></a>
+<br/><br/>
+<a href="https://github.com/Hey-Astreon/Astra-Vision"><img src="./assets/proj-astra.svg" alt="Astra Vision" width="49%" /></a>&nbsp;<a href="https://github.com/Hey-Astreon/Zero-Knowledge-Password-Manager"><img src="./assets/proj-zk.svg" alt="ZK Password Vault" width="49%" /></a>
+<br/>
+<a href="https://github.com/Hey-Astreon/Astra-Vision"><img src="./assets/btn-astra-1.svg" alt="Astra Vision Source Repo" width="24%" /></a>&nbsp;<a href="https://astra-vision-chi.vercel.app"><img src="./assets/btn-astra-2.svg" alt="Astra Vision Live Demo" width="24%" /></a>&nbsp;<a href="https://github.com/Hey-Astreon/Zero-Knowledge-Password-Manager"><img src="./assets/btn-zk-1.svg" alt="ZK Vault Source Repo" width="24%" /></a>&nbsp;<a href="https://github.com/Hey-Astreon/Zero-Knowledge-Password-Manager#readme"><img src="./assets/btn-zk-2.svg" alt="ZK Vault Security Docs" width="24%" /></a>
+</div>
 
 <br/>
 
@@ -126,11 +109,13 @@ npx hey-astreon
 <br/>
 
 <!-- START_AUDIT_LOG -->
-**`Last Updated: 2026-12-28 17:12:43 UTC`**
+**`Last Updated: 2026-12-28 17:55:20 UTC`**
 
 ### Recent Commits
 
-*- No recent public pushes yet.*
+- **[COCO-AI](https://github.com/Hey-Astreon/COCO-AI)**: *Filter Gemini thought tokens, cap thinkingBudget, JPEG-88 captures, sync MAX_SCREENSHOTS=4, harden IPC senders*
+- **[Career_Engine](https://github.com/Hey-Astreon/Career_Engine)**: *Add amplify.yml for AWS Amplify Basic Next.js SSR*
+- **[Zero-Knowledge-Password-Manager](https://github.com/Hey-Astreon/Zero-Knowledge-Password-Manager)**: *Update canonical clone URL to Hey-Astreon and consolidate author attribution*
 
 <!-- END_AUDIT_LOG -->
 

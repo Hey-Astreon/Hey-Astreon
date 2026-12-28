@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="415" height="220" viewBox="0 0 415 220" fill="none">
+  <defs>
+    
+    
+    <radialGradient id="glow_zk" cx="80%" cy="15%" r="65%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    @keyframes scan { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(31px); } }
+    @keyframes wave { 0%, 100% { transform: scaleY(0.55); opacity: 0.78; } 50% { transform: scaleY(1.0); opacity: 1; } }
+    @keyframes radarSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes cipher { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.92; } }
+    @keyframes pulseDot { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+    .scan { animation: scan 2.8s ease-in-out infinite; }
+    .pulseDot { animation: pulseDot 2s ease-in-out infinite; }
+  </style>
+
+  <rect x="1" y="1" width="413" height="218" rx="12" fill="#0D1117"/>
+  <rect x="1" y="1" width="413" height="218" rx="12" fill="url(#glow_zk)" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.2"/>
+
+  <rect x="18" y="15" width="75" height="19" rx="9.5" fill="#161B22" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="0.9"/>
+  <text x="55.5" y="27.5" text-anchor="middle" fill="#F59E0B" font-family="Consolas, monospace" font-size="8.3" font-weight="700">● SECURITY</text>
+  <circle cx="103" cy="24.5" r="3" fill="#F59E0B"/>
+  <text x="111" y="27.5" fill="#8B949E" font-family="Consolas, monospace" font-size="8.8">TypeScript</text>
+
+  <rect x="341" y="15" width="56" height="19" rx="9.5" fill="#161B22" stroke="#F59E0B" stroke-opacity="0.6" stroke-width="0.9"/>
+  <circle cx="351" cy="24.5" r="2.8" fill="#F59E0B" class="pulseDot"/>
+  <text x="359" y="27.5" fill="#F59E0B" font-family="Consolas, monospace" font-size="8.2" font-weight="700">LOCAL</text>
+
+  <line x1="18" y1="45" x2="397" y2="45" stroke="#21262D"/>
+
+  <g font-family="Segoe UI, Ubuntu, sans-serif">
+    <text x="18" y="72" fill="#E6EDF3" font-size="16.5" font-weight="700">ZK Password Vault</text>
+    <text x="18" y="88" fill="#F59E0B" font-family="Consolas, monospace" font-size="9.5">Zero-Knowledge · Crypto</text>
+    <text x="18" y="108" fill="#9CA3AF" font-size="10.6">Client-side encrypted password</text>
+    <text x="18" y="123" fill="#9CA3AF" font-size="10.6">vault with local-first security.</text>
+  </g>
+  <rect x="18" y="135" width="49" height="19" rx="4.5" fill="#161B22" stroke="#30363D" stroke-width="0.9"/><text x="42.5" y="147.5" text-anchor="middle" fill="#C9D1D9" font-family="Consolas, monospace" font-size="8.6">Crypto</text><rect x="73" y="135" width="78" height="19" rx="4.5" fill="#161B22" stroke="#30363D" stroke-width="0.9"/><text x="112.0" y="147.5" text-anchor="middle" fill="#C9D1D9" font-family="Consolas, monospace" font-size="8.6">Local-First</text><rect x="157" y="135" width="38" height="19" rx="4.5" fill="#161B22" stroke="#30363D" stroke-width="0.9"/><text x="176.0" y="147.5" text-anchor="middle" fill="#C9D1D9" font-family="Consolas, monospace" font-size="8.6">ZK</text>
+
+  <rect x="266" y="58" width="131" height="96" rx="9" fill="#111827" stroke="#F59E0B" stroke-opacity="0.32"/><path d="M 322 86 L 322 79 A 9.5 9.5 0 0 1 341 79 L 341 86" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/><rect x="317" y="85" width="29" height="20" rx="4" fill="#1F2937" stroke="#F59E0B" stroke-width="1.6"/><circle cx="331.5" cy="94" r="2.6" fill="#F59E0B"/><rect x="330.3" y="96" width="2.4" height="5" rx="1" fill="#F59E0B"/><rect x="281" y="113" width="12" height="7" rx="1.5" fill="#F59E0B" style="animation: cipher 2.4s 0.0s ease-in-out infinite;"/><rect x="298" y="113" width="12" height="7" rx="1.5" fill="#FDE68A" style="animation: cipher 2.4s 0.35s ease-in-out infinite;"/><rect x="315" y="113" width="12" height="7" rx="1.5" fill="#F59E0B" style="animation: cipher 2.4s 0.7s ease-in-out infinite;"/><rect x="332" y="113" width="12" height="7" rx="1.5" fill="#FDE68A" style="animation: cipher 2.4s 0.15s ease-in-out infinite;"/><rect x="349" y="113" width="12" height="7" rx="1.5" fill="#F59E0B" style="animation: cipher 2.4s 0.5s ease-in-out infinite;"/><rect x="366" y="113" width="12" height="7" rx="1.5" fill="#FDE68A" style="animation: cipher 2.4s 0.85s ease-in-out infinite;"/><rect x="281" y="124" width="12" height="7" rx="1.5" fill="#FDE68A" style="animation: cipher 2.4s 0.25s ease-in-out infinite;"/><rect x="298" y="124" width="12" height="7" rx="1.5" fill="#F59E0B" style="animation: cipher 2.4s 0.6s ease-in-out infinite;"/><rect x="315" y="124" width="12" height="7" rx="1.5" fill="#FDE68A" style="animation: cipher 2.4s 0.95s ease-in-out infinite;"/><rect x="332" y="124" width="12" height="7" rx="1.5" fill="#F59E0B" style="animation: cipher 2.4s 0.1s ease-in-out infinite;"/><rect x="349" y="124" width="12" height="7" rx="1.5" fill="#FDE68A" style="animation: cipher 2.4s 0.45s ease-in-out infinite;"/><rect x="366" y="124" width="12" height="7" rx="1.5" fill="#F59E0B" style="animation: cipher 2.4s 0.8s ease-in-out infinite;"/><text x="331.5" y="144" text-anchor="middle" fill="#F59E0B" font-family="Consolas, monospace" font-size="7.2" opacity="0.9">ZERO-KNOWLEDGE</text>
+
+  <line x1="18" y1="168" x2="397" y2="168" stroke="#21262D"/>
+  <text x="18" y="180" fill="#6E7681" font-family="Consolas, monospace" font-size="7.5" letter-spacing="0.4">8W MOMENTUM</text>
+  <rect x="18" y="202" width="6.5" height="3" rx="1.5" fill="#F59E0B" opacity="0.24"/><rect x="28" y="202" width="6.5" height="3" rx="1.5" fill="#F59E0B" opacity="0.24"/><rect x="38" y="185" width="6.5" height="20" rx="1.5" fill="#F59E0B" opacity="0.95"/><rect x="48" y="202" width="6.5" height="3" rx="1.5" fill="#F59E0B" opacity="0.24"/><rect x="58" y="202" width="6.5" height="3" rx="1.5" fill="#F59E0B" opacity="0.24"/><rect x="68" y="202" width="6.5" height="3" rx="1.5" fill="#F59E0B" opacity="0.24"/><rect x="78" y="202" width="6.5" height="3" rx="1.5" fill="#F59E0B" opacity="0.24"/><rect x="88" y="202" width="6.5" height="3" rx="1.5" fill="#F59E0B" opacity="0.24"/>
+  <text x="397" y="198" text-anchor="end" fill="#8B949E" font-family="Consolas, monospace" font-size="9.2">&#9733; 0 &#183; 0 forks &#183; 36d ago</text>
+</svg>
